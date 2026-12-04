@@ -19,6 +19,10 @@ window.LAB = (() => {
     { id: 'minjae-kim',      ko: '김민재', en: 'Minjae Kim',      deg: 'ms',  int: [] },
   ];
   const DEG = { phd: ['박사과정', 'Ph.D. Students', 'Ph.D. Student'], ms: ['석사과정', 'M.S. Students', 'M.S. Student'] };
+  // 재학 형태 (time) and 기수 (cohort) come from the member Google Sheet; nothing is shown until a value exists.
+  const TIME = { ft: ['풀타임', 'Full-time'], pt: ['파트타임', 'Part-time'] };
+  // Published-to-web CSV URL of the member sheet (File → Share → Publish to web → CSV). Empty = use MEMBERS above only.
+  const SHEET_CSV = '';
 
   // each paper / talk recorded once and linked to every member among its authors
   const KPA_S26 = ['2026 대한국토도시계획학회 춘계학술대회', '2026.04.24'];
@@ -362,5 +366,5 @@ window.LAB = (() => {
   ];
   for (const r of RESEARCH) for (const id of r.pubs) if (!PUBS.some(p => p.id === id)) console.error('RESEARCH: unknown pub', id);
 
-  return { RESEARCH, MEMBERS, DEG, PAPERS, PUBS, TYPES, TALKS, EVENTS, AWARDS, NEWS, eventOf, awardOf, newsFor, firstSentence, fmtDate, personLink, recordsOf, esc, photo };
+  return { SHEET_CSV, TIME, RESEARCH, MEMBERS, DEG, PAPERS, PUBS, TYPES, TALKS, EVENTS, AWARDS, NEWS, eventOf, awardOf, newsFor, firstSentence, fmtDate, personLink, recordsOf, esc, photo };
 })();

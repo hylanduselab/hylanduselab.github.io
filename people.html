@@ -43,18 +43,15 @@
 
   <div class="wrap">
     <section class="pi" aria-label="지도교수">
-      <img class="fac-photo" src="assets/photos/prof-eom.jpg" alt="엄선용 교수" width="480" height="600" loading="lazy">
+      <div class="pi-photo"><img src="assets/photos/pi-eom-people.jpg" alt="엄선용 교수" width="560" height="700"></div>
       <div>
         <p class="pi-k">지도교수</p>
         <h2 class="fac-name">엄선용 <span>Sunyong Eom</span></h2>
         <p class="fac-title">부교수 · Associate Professor</p>
-        <dl class="fac-dl">
-          <dt>학위</dt>
-          <dd>쓰쿠바대학 리스크공학 박사(공학)</dd>
-          <dt>연구 분야</dt>
-          <dd>도시 분석, 공간정보과학, 토지이용계획, 도시 재해, 시설입지 문제, 빅데이터 분석</dd>
-          <dt>이메일</dt>
-          <dd><a href="mailto:sunyongeom@hanyang.ac.kr">sunyongeom@hanyang.ac.kr</a></dd>
+        <dl class="pi-dl">
+          <div><dt>학위</dt><dd>쓰쿠바대학 리스크공학 박사(공학)</dd></div>
+          <div><dt>연구 분야</dt><dd>도시 분석, 공간정보과학, 토지이용계획, 도시 재해, 시설입지 문제, 빅데이터 분석</dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:sunyongeom@hanyang.ac.kr">sunyongeom@hanyang.ac.kr</a></dd></div>
         </dl>
         <p class="fac-more"><a href="faculty-eom.html">프로필 보기 →</a></p>
       </div>
@@ -64,7 +61,6 @@
       <button type="button" role="tab" id="tab-cur" aria-controls="p-cur" aria-selected="true">재학생<span class="c" id="n-cur"></span></button>
       <button type="button" role="tab" id="tab-alu" aria-controls="p-alu" aria-selected="false" tabindex="-1">졸업생</button>
     </div>
-    <p class="src-note">명단과 기록은 기존 홈페이지(2026년 4월 기준)에서 옮겼습니다.<span class="chk">현재 재학 상태 확인</span><span class="chk">수상 표기 검증 전</span></p>
 
     <div id="p-cur" role="tabpanel" aria-labelledby="tab-cur"></div>
     <div id="p-alu" role="tabpanel" aria-labelledby="tab-alu" hidden>
@@ -84,15 +80,49 @@
 <script>
 (() => {
   const { MEMBERS, DEG, esc, photo } = window.LAB;
+  const TIME = window.LAB.TIME || {}, SHEET_CSV = window.LAB.SHEET_CSV || '';
   const card = m => `<li class="pcard"><a href="student.html?id=${m.id}">${photo(m)}
-      <b>${esc(m.ko)}</b><span class="en">${esc(m.en)}</span>${m.int.length ? `<span class="in">${m.int.map(esc).join(' · ')}</span>` : ''}</a></li>`;
+      <b>${esc(m.ko)}</b><span class="en">${esc(m.en)}</span>${TIME[m.time] ? `<span class="tm tm-${m.time}">${TIME[m.time][0]}</span>` : ''}${m.int.length ? `<span class="in">${m.int.map(esc).join(' · ')}</span>` : ''}</a></li>`;
   const group = deg => {
     const list = MEMBERS.filter(m => m.deg === deg);
     return `<section class="grp" aria-label="${DEG[deg][0]}"><h2><span>${DEG[deg][0]} · ${DEG[deg][1]}</span><span class="c">${list.length}명</span></h2>
       <ul class="pgrid">${list.map(card).join('')}</ul></section>`;
   };
-  document.getElementById('p-cur').innerHTML = group('phd') + group('ms');
-  document.getElementById('n-cur').textContent = MEMBERS.length;
+  const render = () => {
+    document.getElementById('p-cur').innerHTML = group('phd') + group('ms');
+    document.getElementById('n-cur').textContent = MEMBERS.length;
+  };
+  render();
+
+  // Member sheet: fills 재학 형태 (time) and 기수 (cohort) per id, then re-renders. Other fields stay as in lab-data.js.
+  const parseCSV = text => {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  };
+  const TIME_IN = { '풀타임': 'ft', 'full-time': 'ft', 'ft': 'ft', '파트타임': 'pt', 'part-time': 'pt', 'pt': 'pt' };
+  if (SHEET_CSV) fetch(SHEET_CSV).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(text => {
+    const [head, ...rows] = parseCSV(text);
+    const col = name => head.findIndex(h => { h = h.trim().toLowerCase(); return h === name || h.endsWith(`(${name})`); });
+    const iId = col('id'), iTime = col('time'), iCo = col('cohort');
+    if (iId < 0) return;
+    rows.forEach(r => {
+      const m = MEMBERS.find(x => x.id === (r[iId] || '').trim());
+      if (!m) return;
+      const t = TIME_IN[(r[iTime] || '').trim().toLowerCase()];
+      if (t) m.time = t;
+      if (iCo >= 0 && (r[iCo] || '').trim()) m.cohort = r[iCo].trim();
+    });
+    render();
+  }).catch(() => {});
 
   // tabs
   const tabs = [...document.querySelectorAll('[role="tab"]')];
