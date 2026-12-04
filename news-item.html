@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소식 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { EVENTS, PAPERS, fmtDate, personLink, esc } = window.LAB;
+  const id = new URLSearchParams(location.search).get('id');
+  const i = Math.max(0, EVENTS.findIndex(e => e.id === id));
+  const e = EVENTS[i];
+  document.title = `${e.title} — LAND USE LAB`;
+
+  const tag = t => `<span class="ntag t-${t}">${t}</span>`;
+  const sec = (title, inner) => `<section class="sec"><h2>${title}</h2><div>${inner}</div></section>`;
+  const authors = a => a.map(n => personLink(n)).join(', ');
+  const chk = e.chk ? `<span class="chk">${e.chk}</span>` : '';
+
+  // factual one-line summary generated from the records; a written report (후기) is added per event later
+  let summary = '';
+  if (e.talks.length) {
+    summary = `연구실 구성원이 ${e.name}에서 연구 ${e.talks.length}편을 발표했습니다.`;
+    if (e.awards.length) summary += e.awards.length === e.talks.length && e.talks.length === 1
+      ? ` 이 연구는 ${e.awards[0].w}을 받았습니다.` : ` 그중 ${e.awards.length}편이 수상했습니다.`;
+  } else if (e.paper !== undefined) {
+    summary = `연구실의 연구가 <i>Applied Geography</i>에 게재되었습니다.`;
+  } else if (e.people) {
+    summary = `연구실 구성원 ${e.people.length}명이 ${e.kind}에 참가했습니다.`;
+  } else {
+    summary = `연구실 구성원이 ${e.kind === '외부 활동' ? '행사' : e.kind}에 참석했습니다.`;
+  }
+
+  const talk = t => `<li>${esc(t.t)}${t.award ? `<a class="award" href="award.html?id=${t.award.id}">${t.w}</a>` : ''}<span class="meta">${authors(t.a)}</span></li>`;
+  const prev = EVENTS[i + 1], next = EVENTS[i - 1];   // list is newest first
+
+  let body = '';
+  // the news article doubles as the overview; the generated sentence is the fallback
+  const rel = window.LAB.newsFor({ event: e.id });
+  if (rel.length) summary = rel[0].html.replace(/ \(<a href="news-item\.html[^)]*\)\.$/, '.');
+  body += sec('개요', `<p class="rich">${summary}</p><p class="none" style="margin-top:10px">행사 후기 준비 중</p>`);
+  if (e.talks.length) body += sec('발표 연구', `<ul class="recs">${[...e.awards, ...e.talks.filter(t => !t.w)].map(talk).join('')}</ul>`);
+  if (e.paper !== undefined) { const p = PAPERS[e.paper];
+    body += sec('논문', `<ul class="recs"><li>${esc(p.t)}<span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li></ul>`); }
+  if (e.people) body += sec('참가자', `<div class="people-list">${e.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
+  body += sec('사진', e.photos
+    ? `<div class="gal">${Array.from({ length: e.photos }, (_, k) => `<div>사진 ${k + 1}</div>`).join('')}</div><p class="src-note">기존 홈페이지 사진 ${e.photos}장을 웹용으로 줄여 옮길 예정입니다.</p>`
+    : `<p class="none">사진 없음</p>`);
+
+  document.getElementById('main').innerHTML = `
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="news.html">News</a></p>
+      <div>${e.tags.map(tag).join('')}</div>
+      <h1 class="page-title" style="font-size:clamp(26px,2.6vw,34px);max-width:30em">${esc(e.title)}</h1>
+      <p class="rep-meta"><span>일자<b>${fmtDate(e.from, e.to)}</b></span>${e.place ? `<span>장소<b>${esc(e.place)}</b></span>` : ''}${e.kind ? `<span>구분<b>${e.kind}</b></span>` : ''}${chk}</p>
+      ${e.name && e.name !== e.title && !e.talks.length ? `<p class="page-lead" style="margin-top:14px">${esc(e.name)}</p>` : ''}
+    </div>
+  </section>
+  <div class="wrap">
+    ${body}
+    <nav class="pn" aria-label="다른 소식">
+      ${prev ? `<a href="news-item.html?id=${prev.id}"><small>← 이전 소식</small>${esc(prev.title)}</a>` : '<span></span>'}
+      <a class="mid" href="news.html">전체 소식</a>
+      ${next ? `<a class="nx" href="news-item.html?id=${next.id}"><small>다음 소식 →</small>${esc(next.title)}</a>` : '<span></span>'}
+    </nav>
+  </div>`;
+})();
+</script>
+</body>
+</html>

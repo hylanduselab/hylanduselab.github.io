@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">Research</p>
+      <h1 class="page-title">연구</h1>
+      <p class="team-line">엄선용 교수 연구팀<span>Professor Sunyong Eom’s research team</span></p>
+      <p class="page-lead">데이터로 도시를 진단하고, 더 나은 미래를 설계하는 네 가지 연구 분야입니다.</p>
+      <nav class="rs-nav" aria-label="연구 분야" id="rsNav"></nav>
+    </div>
+  </section>
+  <div class="wrap" id="rsList"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { RESEARCH, PUBS, esc } = window.LAB;
+  // short author line in the reference style: 'Kang & Eom', 'Park et al.', '정혜원·엄선용', '안성원 외'
+  const short = au => {
+    const latin = [...au.matchAll(/([A-Z][A-Za-z'’-]+), (?:[A-Z]\.[ -]?)+/g)].map(m => m[1]);
+    if (latin.length) return latin.length <= 2 ? latin.join(' & ') : `${latin[0]} et al.`;
+    const n = au.split(/,\s*/);
+    return n.length <= 2 ? n.join('·') : `${n[0]} 외`;
+  };
+  const kana = /[぀-ヿ]/;
+  const pub = id => {
+    const p = PUBS.find(x => x.id === id);
+    const sub = p.tr || (kana.test(p.t) ? p.en : '');
+    return `<li><a href="publication.html?id=${p.id}"><b>${esc(p.t)}</b>${sub ? `<span class="tr">${esc(sub)}</span>` : ''}<span class="m">${esc(short(p.au))}, <i>${esc(p.j)}</i>, ${p.y}</span></a></li>`;
+  };
+  document.getElementById('rsNav').innerHTML = RESEARCH.map(r => `<a href="#${r.id}"><span>${r.n}</span>${r.ko}</a>`).join('');
+  document.getElementById('rsList').innerHTML = RESEARCH.map(r => `
+    <section class="rs" id="${r.id}" aria-labelledby="${r.id}-h">
+      <div class="rs-text">
+        <p class="rs-n">${r.n}</p>
+        <h2 class="rs-h" id="${r.id}-h">${r.ko}<span>${r.en}</span></h2>
+        <p class="rs-body">${r.body}</p>
+        <h3 class="rs-k">대표 연구</h3>
+        <ul class="rs-pubs">${r.pubs.map(pub).join('')}</ul>
+      </div>
+      <figure class="rs-fig">
+        ${r.fig ? `<img src="${r.fig.src}" alt="${esc(r.fig.alt)}">` : '<div class="rs-ph" role="img" aria-label="그림 자리">그림 선정 예정</div>'}
+        <figcaption>그림: ${r.fig ? r.fig.cap : '선정 예정'}</figcaption>
+      </figure>
+    </section>`).join('');
+})();
+</script>
+</body>
+</html>

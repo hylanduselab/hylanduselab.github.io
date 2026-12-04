@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html" aria-current="page">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">Publications</p>
+      <h1 class="page-title">논문</h1>
+      
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="논문 유형" id="types"></div>
+    <div class="pub-tools">
+      <input type="search" id="q" placeholder="제목·저자·학술지 검색" aria-label="논문 검색">
+      <span class="pub-count" id="count"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { PUBS, TYPES, esc } = window.LAB;
+  const bold = au => esc(au).replace(/(Eom, S\.|嚴先鏞|엄선용)/g, '<b>$1</b>');
+  const where = p => [p.vol && `${p.vol}${p.no ? `(${p.no})` : ''}`, p.art, p.pp].filter(Boolean).join(', ');
+  const row = p => `<li class="pub" data-type="${p.type}" data-q="${esc((p.t + ' ' + (p.tr || '') + ' ' + (p.en || '') + ' ' + p.au + ' ' + p.j).toLowerCase())}">
+      <a class="pt" href="publication.html?id=${p.id}">${esc(p.t)}</a>${p.tr ? `<span class="tr">${esc(p.tr)}</span>` : ''}
+      <span class="meta">${bold(p.au)} · <i>${esc(p.j)}</i>${where(p) ? `, ${esc(where(p))}` : ''} · ${p.m ? `${p.y}. ${p.m}.` : p.y}</span>
+      <span class="badges">${p.idx ? `<span class="b">${p.idx}</span>` : ''}${p.chk ? `<span class="chk">${p.chk}</span>` : ''}${p.doi ? `<a class="b doi" href="https://doi.org/${p.doi}" rel="noopener">DOI ↗</a>` : ''}</span></li>`;
+  const years = [...new Set(PUBS.map(p => p.y))];
+  document.getElementById('list').innerHTML = years.map(y =>
+    `<section class="yr-grp" data-y="${y}"><h2><span>${y}</span><span class="c"></span></h2><ul class="list">${PUBS.filter(p => p.y === y).map(row).join('')}</ul></section>`).join('');
+
+  const types = document.getElementById('types'), q = document.getElementById('q');
+  let type = '';
+  types.innerHTML = [['', '전체'], ...Object.entries(TYPES)].map(([k, l], i) =>
+    `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${l}<span class="c">${PUBS.filter(p => !k || p.type === k).length}</span></button>`).join('');
+  const apply = () => {
+    const term = q.value.trim().toLowerCase(); let n = 0;
+    document.querySelectorAll('.pub').forEach(li => {
+      const show = (!type || li.dataset.type === type) && (!term || li.dataset.q.includes(term));
+      li.hidden = !show; n += show;
+    });
+    document.querySelectorAll('.yr-grp').forEach(g => { const k = g.querySelectorAll('.pub:not([hidden])').length; g.hidden = !k; g.querySelector('.c').textContent = `${k}편`; });
+    document.getElementById('count').textContent = `${n}편`;
+    types.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === type));
+  };
+  types.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { type = b.dataset.k; apply(); } });
+  q.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

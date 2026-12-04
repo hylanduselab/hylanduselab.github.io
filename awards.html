@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수상 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html" aria-current="page">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">Awards</p>
+      <h1 class="page-title">수상</h1>
+      <p class="page-lead">연구실 구성원이 학술대회와 학회에서 받은 상입니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="src-note" style="margin-top:28px">기존 홈페이지 수상 목록과 인계서의 추가 확인 자료를 옮겼습니다.<span class="chk">수상 표기 검증 전</span></p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { AWARDS, fmtDate, personLink, esc } = window.LAB;
+  const yearsOf = list => [...new Set(list.map(x => x.date.slice(0, 4)))];
+  const row = a => `<li class="arow award-row"><time datetime="${a.date}">${fmtDate(a.date)}</time>
+      <div><a class="go-row" href="award.html?id=${a.id}"><span class="aw">${a.w}</span><span class="t">${esc(a.talk.t)}</span></a>
+      <span class="meta">${a.talk.a.map(n => personLink(n)).join(', ')} · ${a.event.name}</span></div></li>`;
+  document.getElementById('list').innerHTML = yearsOf(AWARDS).map(y => {
+    const list = AWARDS.filter(a => a.date.startsWith(y));
+    return `<section class="yr-grp"><h2><span>${y}</span><span class="c">${list.length}건</span></h2><ul class="list">${list.map(row).join('')}</ul></section>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html" aria-current="page">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { PUBS, TYPES, newsFor, fmtDate, personLink, esc } = window.LAB;
+  const tag = t => `<span class="ntag t-${t}">${t}</span>`;
+  const post = n => `<article class="post" id="${n.id}" data-tags="${n.tags.join(' ')}">
+      <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(tag).join('')}</p>
+      <p>${n.html}</p></article>`;
+  const i = Math.max(0, PUBS.findIndex(x => x.id === new URLSearchParams(location.search).get('id')));
+  const p = PUBS[i];
+  document.title = `${p.t} — LAND USE LAB`;
+  const sec = (t, inner) => `<section class="sec"><h2>${t}</h2><div>${inner}</div></section>`;
+  const news = newsFor({ pub: p.id });
+  const members = p.a.map(n => `<span>${personLink(n)}</span>`).join('');
+  const prev = PUBS[i + 1], next = PUBS[i - 1];
+  document.getElementById('main').innerHTML = `
+  <section class="page-head"><div class="wrap">
+    <p class="crumb"><a href="publications.html">Publications</a></p>
+    <div>${tag('논문')}</div>
+    <h1 class="page-title rec-title">${esc(p.t)}</h1>
+    ${p.tr ? `<p class="page-lead" style="margin:0 0 14px">${esc(p.tr)}</p>` : ''}
+    <p class="rep-meta"><span>학술지<b>${esc(p.j)}</b></span><span>발행<b>${fmtDate(p.date)}</b></span>${p.idx ? `<span>색인<b>${p.idx}</b></span>` : ''}${p.chk ? `<span class="chk">${p.chk}</span>` : ''}</p>
+  </div></section>
+  <div class="wrap">
+    ${sec('서지 정보', `<p>${p.cite}</p>${p.doi ? `<p style="margin-top:8px"><a class="ul" href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi} ↗</a></p>` : ''}`)}
+    ${sec('유형', `<p>${TYPES[p.type]}</p>`)}
+    ${sec('연구실 구성원', `<div class="people-list">${members}</div>`)}
+    ${news.length ? sec('관련 소식', news.map(post).join('')) : ''}
+    <nav class="pn" aria-label="다른 논문">
+      ${prev ? `<a href="publication.html?id=${prev.id}"><small>← 이전 논문</small>${esc(prev.t)}</a>` : '<span></span>'}
+      <a class="mid" href="publications.html">전체 논문</a>
+      ${next ? `<a class="nx" href="publication.html?id=${next.id}"><small>다음 논문 →</small>${esc(next.t)}</a>` : '<span></span>'}
+    </nav>
+  </div>`;
+})();
+</script>
+</body>
+</html>

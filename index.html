@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAND USE LAB — 한양대학교 토지이용연구실</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero-band">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">한양대학교 도시대학원<br>Graduate School of Urban Studies, Hanyang University</p>
+      <h1>데이터로 도시를 진단하고,<br>더 나은 미래를 설계합니다.</h1>
+      <p class="slogan-en">Diagnosing Cities from Data, Inventing a Better Future</p>
+      <p class="lead">도시의 공간구조, 사람들의 이동, 생활인프라와 환경 리스크를 분석하여 도시 문제를 발견하고, 데이터에 기반한 계획적 해결책을 연구합니다.</p>
+      <div class="links"><a href="research.html">연구 분야</a><a href="people.html">구성원</a></div>
+    </div>
+
+    <figure class="scene" style="margin:0">
+      <div class="stage" id="stage">
+        <svg id="svg" viewBox="0 0 820 640" role="img" aria-labelledby="sceneTitle">
+          <title id="sceneTitle">도시를 토지이용, 이동, 생활시설, 재해 위험의 네 층으로 나누어 진단하는 모션그래픽</title>
+          <defs>
+            <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5ED6B4" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#5ED6B4" stop-opacity=".04"/>
+            </linearGradient>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#BFEDE0" stroke-width="1.1" stroke-opacity=".35"/>
+            </pattern>
+          </defs>
+          <g id="g"></g>
+        </svg>
+        <div class="labels" id="labels"></div>
+      </div>
+      <figcaption class="scene-foot">
+        <span>층을 선택하면 해당 연구 분야로 이동합니다.</span>
+        <button class="pause" id="pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>일시정지</span></button>
+      </figcaption>
+    </figure>
+  </section>
+  </div>
+
+  <section class="wrap cols">
+    <div id="research">
+      <h2>Research <a href="research.html">전체 보기 →</a></h2>
+      <ul class="list" id="ralist"></ul>
+    </div>
+    <div id="news">
+      <h2>Latest News <a href="news.html">전체 보기 →</a></h2>
+      <ul class="list" id="newslist"></ul>
+    </div>
+  </section>
+
+  <section class="wrap quick">
+    <a href="about.html">About →</a>
+    <a href="publications.html">Publications →</a>
+    <a href="join.html">Join Prof. Eom’s research team →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+// Latest News: newest four posts from the same data as the News page
+(() => {
+  const { NEWS, fmtDate, firstSentence, esc } = window.LAB;
+  document.getElementById('newslist').innerHTML = NEWS.slice(0, 4).map(n => `<li class="news"><a href="${n.href}">
+      <time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      <p>${esc(firstSentence(n.html))}</p></a></li>`).join('');
+})();
+</script>
+<script>
+(() => {
+  // ---------- palette & helpers ----------
+  // scene colours on the Deep Teal band (white blocks on teal, like the logo)
+  const T = {
+    line: '#BFEDE0', edge: '#0A2B2C', ground: '#124546', parcel: '#155051', parcelOp: .3, parkA: '#1B5E58', parkB: '#2A8572', parkK: .7,
+    bTop: '#FFFFFF', bLeft: '#D6E6E3', bRight: '#A7C6C1', bStroke: .45, res: '#9CC7C0', com: '#5FB2A3',
+    tTop: '#FFFFFF', tTopX: '#E8F3F0', tLeft: '#EEF6F4', tRight: '#BFD8D3', podL: '#3FB596', podR: '#2E8C77', tree: '#5ED6B4',
+    plate: '#0E3A3B', plateOp: .84, plateStroke: '#7FE3C6', plateStrokeOp: .55, road: '#3E8D88', transit: '#FFFFFF',
+    stFill: '#0E3A3B', stStroke: '#FFFFFF', facFill: '#FFFFFF', facStroke: '#0E3A3B', cov: .13, hazard: '#BFEDE0', hatch: '#BFEDE0', hatchOp: .35,
+    mint: '#5ED6B4', red: '#FF6B72', leader: '#BFEDE0',
+  };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+  const f1 = v => v.toFixed(1);
+
+  // ---------- isometric projection (same grammar as the shorts source) ----------
+  const S = 26, OX = 230, OY0 = 402, G = 4.6;   // scale, origin, layer gap (z units)
+  let OY = OY0;
+  const P = (x, y, z = 0) => [OX + (x - y) * S * 0.866, OY + (x + y) * S * 0.5 - z * S];
+  const pts = arr => arr.map(a => P(...a).map(f1).join(',')).join(' ');
+  const poly = (arr, attrs) => `<polygon points="${pts(arr)}" ${attrs}/>`;
+  const quad = (x, y, z, w, d, attrs) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], attrs);
+  const isoCircle = (cx, cy, z, r, n = 36, wob = 0) => {
+    const a = [];
+    for (let i = 0; i < n; i++) { const th = i / n * Math.PI * 2, rr = r * (1 + wob * Math.sin(3 * th + 0.6) + wob * 0.6 * Math.cos(5 * th)); a.push([cx + rr * Math.cos(th), cy + rr * Math.sin(th), z]); }
+    return a;
+  };
+  const line = (a, b, attrs) => { const [x1, y1] = P(...a), [x2, y2] = P(...b); return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" ${attrs}/>`; };
+  const path = (arr, z, attrs) => `<path d="${arr.map((q, i) => (i ? 'L' : 'M') + P(q[0], q[1], z).map(f1).join(' ')).join(' ')}" ${attrs}/>`;
+
+  // ---------- city data (plate is 8 × 8; roads at 2.6 and 5.4) ----------
+  // u: land use → res | com | tower | podium
+  const B = [
+    [.45, .45, .85, .85, 1.6, 'res'], [1.45, .45, .8, .8, 2.2, 'res'], [.45, 1.45, .8, .8, 1.2, 'res'], [1.45, 1.45, .8, .8, 1.0, 'res'],
+    [2.95, .45, 2.1, .9, 2.6, 'com'], [2.95, 1.5, .9, .8, 1.4, 'com'], [4.1, 1.5, .95, .8, 1.8, 'com'],
+    [5.75, .45, .8, 1.8, 1.3, 'res'], [6.75, .45, .8, .8, 1.9, 'res'], [6.75, 1.45, .8, .8, 1.1, 'res'],
+    [.45, 2.95, 1.8, .8, 1.5, 'res'], [.45, 4.0, .8, 1.05, 1.1, 'res'], [1.45, 4.0, .8, 1.05, 1.7, 'res'],
+    [3.05, 3.05, 1.9, 1.9, .45, 'podium'],
+    [5.75, 2.95, 1.8, .9, 2.0, 'com'], [5.75, 4.1, .85, .95, 1.2, 'com'], [6.75, 4.1, .8, .95, 1.5, 'com'],
+    [2.95, 5.75, .9, .9, 1.2, 'res'], [4.05, 5.75, 1.0, .9, 1.6, 'res'], [2.95, 6.8, 2.1, .75, .9, 'res'],
+    [5.75, 5.75, .8, .8, .8, 'res'], [7.0, 7.0, .6, .6, .7, 'res'],
+  ].map(([x, y, w, d, h, u], i) => ({ x, y, w, d, h, u, i }));
+  const TOWER = { x: 3.6, y: 3.6, w: .8, d: .8, h: 4.8 };
+  const PARK = [.25, 5.55, 2.2, 2.2];
+  const TREES = [[.8, 6.0], [1.7, 6.2], [1.0, 7.0], [1.95, 7.2], [.55, 7.45]];
+  const DIAG = [6.65, 6.65];                       // diagnosed point
+  const FAC = [[1.3, 1.3], [4.0, 1.15], [6.6, 1.3], [1.35, 4.0], [6.7, 3.6], [1.2, 6.7], [4.0, 6.6]];
+  const FLOWS = [
+    [[.1, 2.6], [2.6, 2.6], [2.6, 5.4], [5.4, 5.4], [5.4, 7.9]],
+    [[2.6, .1], [2.6, 2.6], [5.4, 2.6], [5.4, 5.4], [7.9, 5.4]],
+    [[.1, 5.4], [2.6, 5.4], [2.6, 7.9]],
+  ];
+  // draw order for boxes: one box is behind another when it lies wholly at lower x or lower y
+  // (the viewer looks from +x,+y). Topological sort, so long boxes never paint over the box in front.
+  const DRAW = (() => {
+    const items = [...B, { ...TOWER, u: 'tower', i: -1 }], n = items.length;
+    const behind = (a, b) => {
+      if (a.u === 'podium' && b.u === 'tower') return true;
+      if (a.u === 'tower' && b.u === 'podium') return false;
+      const ab = a.x + a.w <= b.x + 1e-6 || a.y + a.d <= b.y + 1e-6;
+      const ba = b.x + b.w <= a.x + 1e-6 || b.y + b.d <= a.y + 1e-6;
+      return ab && !ba;                       // separated diagonally → no overlap on screen, no edge
+    };
+    const indeg = Array(n).fill(0), adj = items.map(() => []);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && behind(items[i], items[j])) { adj[i].push(j); indeg[j]++; }
+    const out = [], ready = items.map((_, i) => i).filter(i => !indeg[i]);
+    while (ready.length) {
+      ready.sort((p, q) => (items[p].x + items[p].y) - (items[q].x + items[q].y));
+      const i = ready.shift(); out.push(items[i]);
+      for (const j of adj[i]) if (!--indeg[j]) ready.push(j);
+    }
+    return out;
+  })();
+
+  // optimization & AI layer — an illustrative demand surface (not data), peaking where the gap is
+  const NEWFAC = [6.65, 6.65];
+  const demand = (x, y) => [[1.2, 1.2, 1], [1.3, 4.3, .8], [4.3, 6.3, .85], [6.7, 6.8, 1.15], [6.6, 1.2, .6], [4.1, 1.4, .7], [6.5, 4.2, .6]]
+    .reduce((v, [cx, cy, a]) => v + a * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / 1.7), 0);
+  const CELLS = [];
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) CELLS.push([i, j, demand(i + .5, j + .5)]);
+  const vmax = Math.max(...CELLS.map(c => c[2]));
+  CELLS.forEach(c => c[2] /= vmax);
+
+  // graph layout: demand nodes + facilities, each joined to its 2 nearest neighbours; edges point toward the gap
+  const GDEM = CELLS.filter(c => c[2] > .45).map(c => [c[0] + .5, c[1] + .5]);   // high-demand cells
+  const GNODES = [...GDEM, ...FAC];
+  const GEDGES = (() => {
+    const seen = new Set(), out = [], dg = q => Math.hypot(q[0] - NEWFAC[0], q[1] - NEWFAC[1]);
+    GNODES.forEach((a, i) => {
+      GNODES.map((b, j) => [j, Math.hypot(b[0] - a[0], b[1] - a[1])]).filter(([j]) => j !== i).sort((u, v) => u[1] - v[1]).slice(0, 2).forEach(([j]) => {
+        const key = Math.min(i, j) + '-' + Math.max(i, j); if (seen.has(key)) return; seen.add(key);
+        const b = GNODES[j]; out.push(dg(a) >= dg(b) ? [a, b] : [b, a]);
+      });
+    });
+    return out;
+  })();
+  const GNEAR = GNODES.filter(q => Math.hypot(q[0] - NEWFAC[0], q[1] - NEWFAC[1]) < 1.9);
+
+  const TRANSIT = [[.1, 2.6], [2.6, 2.6], [2.6, 5.4], [5.4, 5.4], [5.4, 7.9]];
+  const STATIONS = [[2.6, 2.6], [2.6, 5.4], [5.4, 5.4]];
+
+  const LAYERS = [
+    { n: '01', k: '토지이용·도시공간구조', e: 'Land Use & Urban Spatial Structure', d: '밀도와 용도 배치, 시가지의 확산과 축소를 분석합니다.' },
+    { n: '02', k: '접근성·인간 이동성', e: 'Accessibility & Human Mobility', d: '사람들이 언제, 어디에, 어떻게 닿을 수 있는지 측정합니다.' },
+    { n: '03', k: '도시계획 최적화·AI', e: 'Urban Planning Optimization & AI', d: '시설 입지와 계획 대안을 최적화 모델과 AI로 탐색합니다.' },
+    { n: '04', k: '도시 리스크', e: 'Urban Risk', d: '재해, 기후, 감염병 같은 위험이 도시 기능에 미치는 영향을 진단합니다.' },
+  ];
+
+  // ---------- drawing ----------
+  function drawBox(o, z0, h, top, left, right, strokeOp) {
+    const { x, y, w, d } = o, st = `stroke="${T.edge}" stroke-opacity="${strokeOp}" stroke-width=".8" stroke-linejoin="round"`;
+    return poly([[x, y + d, z0], [x + w, y + d, z0], [x + w, y + d, z0 + h], [x, y + d, z0 + h]], `fill="${left}" ${st}`) +
+      poly([[x + w, y, z0], [x + w, y + d, z0], [x + w, y + d, z0 + h], [x + w, y, z0 + h]], `fill="${right}" ${st}`) +
+      poly([[x, y, z0 + h], [x + w, y, z0 + h], [x + w, y + d, z0 + h], [x, y + d, z0 + h]], `fill="${top}" ${st}`);
+  }
+  const plateAttrs = op => `fill="${T.plate}" fill-opacity="${T.plateOp * op}" stroke="${T.plateStroke}" stroke-opacity="${T.plateStrokeOp * op}" stroke-width="1"`;
+
+  function render(s, time) {
+    const e = s.ex;                              // 0 = city, 1 = exploded layers
+    OY = OY0 + lerp(-118, 0, eio(e));
+    const z = i => i * G * eio(e);
+    const dim = i => s.dim[i];
+    let g = '';
+
+    // layer 0 — ground, parcels, buildings
+    {
+      const op = dim(0);
+      g += `<g opacity="${op.toFixed(3)}">`;
+      g += quad(-.15, -.15, 0, 8.3, 8.3, `fill="${T.ground}" stroke="${T.line}" stroke-opacity=".35" stroke-width="1"`);
+      for (const bx of [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]]) for (const by of [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]])
+        g += quad(bx[0], by[0], 0, bx[1] - bx[0], by[1] - by[0], `fill="${T.parcel}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".8"`);
+      g += quad(PARK[0], PARK[1], .001, PARK[2], PARK[3], `fill="${mix(T.parkA, T.parkB, T.parkK + (1 - T.parkK) * e)}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".8"`);
+      const flat = lerp(1, .13, eio(e));
+      for (const b of DRAW) {
+        if (b.u === 'tower') {
+          g += drawBox(TOWER, .45 * s.rise[13] * flat, Math.max(.06, TOWER.h * s.towerRise * flat), mix(T.tTop, T.tTopX, e), T.tLeft, T.tRight, .9);
+          continue;
+        }
+        const h = Math.max(.05, b.h * s.rise[b.i] * flat);
+        if (b.u === 'podium') { g += drawBox(b, 0, h, T.mint, T.podL, T.podR, .45); continue; }
+        const lu = b.u === 'com' ? T.com : T.res;
+        g += drawBox(b, 0, h, mix(T.bTop, lu, e), mix(T.bLeft, lu, e * .6), mix(T.bRight, lu, e * .5), T.bStroke);
+      }
+      for (const [tx, ty] of TREES) { const [cx, cy] = P(tx, ty, 0); const r = 5 * s.rise[3]; g += `<circle cx="${f1(cx)}" cy="${f1(cy - r)}" r="${f1(r)}" fill="${T.tree}"/>`; }
+      g += '</g>';
+    }
+
+    // layer 1 — network + flows
+    if (s.lop[1] > .001) {
+      const zz = z(1), op = s.lop[1] * dim(1);
+      g += `<g opacity="${op.toFixed(3)}">` + quad(-.15, -.15, zz, 8.3, 8.3, plateAttrs(1));
+      for (const t of [2.6, 5.4]) { g += line([t, .1, zz], [t, 7.9, zz], `stroke="${T.road}" stroke-width="1.4"`) + line([.1, t, zz], [7.9, t, zz], `stroke="${T.road}" stroke-width="1.4"`); }
+      g += path(TRANSIT, zz, `fill="none" stroke="${T.transit}" stroke-width="3.2" stroke-linejoin="round"`);
+      for (const f of FLOWS) g += path(f, zz, `fill="none" stroke="${T.mint}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13" stroke-dashoffset="${f1(-time * 34)}"`);
+      for (const q of STATIONS) { const [x, y] = P(q[0], q[1], zz); g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.6" fill="${T.stFill}" stroke="${T.stStroke}" stroke-width="2"/>`; }
+      g += '</g>';
+    }
+
+    // layer 2 — optimization & AI: predicted demand raster + graph neural network; messages flow to the gap, a new site appears
+    if (s.lop[2] > .001) {
+      const zz = z(2), op = s.lop[2] * dim(2);
+      g += `<g opacity="${op.toFixed(3)}">` + quad(-.15, -.15, zz, 8.3, 8.3, plateAttrs(1));
+      const ap = eio(s.alloc), rx = eio(s.rx);
+      const ui = clamp(560 / (stageEl.clientWidth || 640), 1, 1.9);   // thicker marks when the scene is drawn small (mobile)
+      for (const [i, j, v] of CELLS) g += quad(i + .07, j + .07, zz, .86, .86, `fill="${T.mint}" fill-opacity="${(.04 + .26 * v).toFixed(3)}"`);
+      const dot = (a, b, f, r, fill, o = 1) => { const [x, y] = P(lerp(a[0], b[0], f), lerp(a[1], b[1], f), zz); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * ui)}" fill="${fill}" opacity="${o.toFixed(3)}"/>`; };
+      const node = (q, r, fill, stroke, o = 1) => { const [x, y] = P(q[0], q[1], zz); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * ui)}" fill="${fill}" stroke="${stroke}" stroke-width="${f1(1.3 * ui)}" opacity="${o.toFixed(3)}"/>`; };
+
+      {
+        // graph neural network on the city: nodes = demand cells + facilities, messages flow toward the gap
+        for (const [a, b] of GEDGES) g += line([a[0], a[1], zz], [b[0], b[1], zz], `stroke="#FFFFFF" stroke-opacity="${(.28 * ap).toFixed(3)}" stroke-width="${f1(ui)}"`);
+        GEDGES.forEach(([a, b], k) => {
+          const f = ((time * .55 + k * .137) % 1);
+          g += dot(a, b, f, 1.9, T.mint, ap * Math.sin(f * Math.PI));
+        });
+        for (const q of GDEM) { const v = demand(q[0], q[1]) / vmax; g += node(q, 1.6 + 2.2 * v, '#FFFFFF', 'none', ap * (.55 + .4 * v)); }
+        for (const q of FAC) g += node(q, 4.4, T.facFill, T.facStroke, 1);
+        if (rx > .01) for (const q of GNEAR) g += line([q[0], q[1], zz], [lerp(q[0], NEWFAC[0], rx), lerp(q[1], NEWFAC[1], rx), zz], `stroke="${T.mint}" stroke-opacity=".9" stroke-width="${f1(1.3 * ui)}"`);
+      }
+      if (rx > .01) {
+        g += poly(isoCircle(NEWFAC[0], NEWFAC[1], zz, 1.22 * rx), `fill="${T.mint}" fill-opacity="${(.12 * rx).toFixed(3)}" stroke="${T.mint}" stroke-width="1.4"`);
+        const k = .22 * rx;
+        g += poly([[NEWFAC[0] - k, NEWFAC[1] - k, zz], [NEWFAC[0] + k, NEWFAC[1] - k, zz], [NEWFAC[0] + k, NEWFAC[1] + k, zz], [NEWFAC[0] - k, NEWFAC[1] + k, zz]], `fill="${T.mint}" stroke="#FFFFFF" stroke-width="1.5"`);
+      }
+      g += '</g>';
+    }
+
+    // layer 3 — hazard zone
+    if (s.lop[3] > .001) {
+      const zz = z(3), op = s.lop[3] * dim(3);
+      g += `<g opacity="${op.toFixed(3)}">` + quad(-.15, -.15, zz, 8.3, 8.3, plateAttrs(1));
+      g += poly(isoCircle(6.1, 6.0, zz, 2.05, 60, .07), `fill="url(#hatch)" stroke="${T.hazard}" stroke-opacity=".55" stroke-width="1"`);
+      g += poly(isoCircle(6.25, 6.2, zz, 1.35, 60, .06), `fill="none" stroke="${T.hazard}" stroke-opacity=".45" stroke-width="1"`);
+      g += poly(isoCircle(6.4, 6.4, zz, .7, 48, .05), `fill="none" stroke="${T.hazard}" stroke-opacity=".4" stroke-width="1"`);
+      g += '</g>';
+    }
+
+    // scan plane
+    if (s.scanOp > .001) {
+      const zz = s.scanZ;
+      g += `<g opacity="${s.scanOp.toFixed(3)}">` + quad(-.5, -.5, zz, 9, 9, `fill="url(#scanGrad)" stroke="${T.mint}" stroke-width="1.6"`);
+      for (const q of [[-.5, 8.5], [8.5, 8.5], [8.5, -.5]]) { const [x, y] = P(q[0], q[1], zz); g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.4" fill="${T.mint}"/>`; }
+      g += '</g>';
+    }
+
+    // diagnosis — one red axis through every layer
+    if (s.diag > .001) {
+      const top = z(3), k = s.diag;
+      const [x0, y0] = P(DIAG[0], DIAG[1], top), [x1, y1] = P(DIAG[0], DIAG[1], 0);
+      const yEnd = lerp(y0, y1, eio(seg(k, 0, .7)));
+      g += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(yEnd)}" stroke="${T.red}" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+      for (let i = 0; i < 4; i++) {
+        const ring = seg(k, .15 + (3 - i) * .15, .35 + (3 - i) * .15);
+        if (ring <= 0) continue;
+        const dash = i === 2 ? 'stroke-dasharray="3 3"' : '';
+        g += `<g opacity="${(ring * dim(i)).toFixed(3)}">` + poly(isoCircle(DIAG[0], DIAG[1], z(i), .42 + (i === 2 ? .18 : 0)), `fill="${i === 3 ? T.red : 'none'}" fill-opacity=".12" stroke="${T.red}" stroke-width="1.6" ${dash}`) + '</g>';
+      }
+      const pulse = (time * .8) % 1;
+      g += `<g opacity="${(k * (1 - pulse) * dim(3)).toFixed(3)}">` + poly(isoCircle(DIAG[0], DIAG[1], top, .42 + pulse * .9), `fill="none" stroke="${T.red}" stroke-width="1.2"`) + '</g>';
+    }
+
+    // leader lines for labels
+    for (let i = 0; i < 4; i++) {
+      const op = (i === 0 ? s.lop[1] : s.lop[i]) * dim(i);
+      if (op <= .001) continue;
+      const [ax, ay] = P(8.15, -.15, z(i));
+      g += `<line x1="${f1(ax + 4)}" y1="${f1(ay)}" x2="448" y2="${f1(ay)}" stroke="${T.leader}" stroke-opacity="${(.35 * op).toFixed(3)}" stroke-width="1"/>`;
+      g += `<circle cx="${f1(ax)}" cy="${f1(ay)}" r="2.2" fill="${T.leader}" opacity="${op.toFixed(3)}"/>`;
+      labelEls[i].style.top = (ay / 640 * 100) + '%';
+      labelEls[i].style.opacity = op;
+      labelEls[i].style.visibility = op < .05 ? 'hidden' : 'visible';
+    }
+    for (let i = 0; i < 4; i++) { const op = (i === 0 ? s.lop[1] : s.lop[i]); if (op <= .001) labelEls[i].style.visibility = 'hidden'; }
+
+    gEl.innerHTML = g;
+  }
+
+  // ---------- timeline ----------
+  const INTRO = 1.8, LOOP = 14.5;
+  function target(tt, focus) {
+    const s = { rise: B.map(b => 1), towerRise: 1, ex: 0, lop: [1, 0, 0, 0], scanZ: 0, scanOp: 0, diag: 0, alloc: 0, rx: 0, dim: [1, 1, 1, 1] };
+    if (tt < INTRO) {
+      B.forEach((b, i) => s.rise[i] = eio(seg(tt, .08 * (b.x + b.y) / 2, .08 * (b.x + b.y) / 2 + .7)));
+      s.towerRise = eio(seg(tt, .9, 1.8));
+      return s;
+    }
+    let u = (tt - INTRO) % LOOP;
+    if (focus != null) u = 8;
+    s.scanOp = seg(u, .2, .6) * (1 - seg(u, 2.3, 2.7));
+    s.scanZ = lerp(7.4, 0, eio(seg(u, .3, 2.6)));
+    s.ex = eio(seg(u, 2.6, 4.4)) * (1 - eio(seg(u, 11.4, 13.2)));
+    for (let i = 1; i < 4; i++) s.lop[i] = seg(u, 2.7 + i * .3, 3.4 + i * .3) * (1 - seg(u, 11.0, 11.9));
+    s.diag = seg(u, 5.6, 7.2) * (1 - seg(u, 10.6, 11.2));
+    s.alloc = seg(u, 4.3, 5.5);
+    s.rx = seg(u, 7.0, 8.0) * (1 - seg(u, 10.8, 11.3));
+    if (focus != null) s.dim = s.dim.map((_, i) => i === focus ? 1 : .18);
+    return s;
+  }
+  // smooth toward target so hover / resume never jumps
+  let cur = null;
+  function approach(tg, dt) {
+    if (!cur) { cur = JSON.parse(JSON.stringify(tg)); return cur; }
+    const k = 1 - Math.exp(-dt * 7);
+    const step = (a, b) => a + (b - a) * k;
+    cur.ex = step(cur.ex, tg.ex); cur.diag = step(cur.diag, tg.diag); cur.alloc = step(cur.alloc, tg.alloc); cur.rx = step(cur.rx, tg.rx); cur.towerRise = step(cur.towerRise, tg.towerRise);
+    cur.scanOp = tg.scanOp; cur.scanZ = tg.scanZ;
+    for (let i = 0; i < 4; i++) { cur.lop[i] = step(cur.lop[i], tg.lop[i]); cur.dim[i] = step(cur.dim[i], tg.dim[i]); }
+    cur.rise = tg.rise;
+    return cur;
+  }
+
+  // ---------- DOM ----------
+  const gEl = document.getElementById('g');
+  const stageEl = document.getElementById('stage');
+  const labelsEl = document.getElementById('labels');
+  const raList = document.getElementById('ralist');
+  const RID = Object.fromEntries(window.LAB.RESEARCH.map(r => [r.n, r.id]));   // layer → Research page section
+  const labelEls = LAYERS.map((L, i) => {
+    const a = document.createElement('a');
+    a.className = 'lbl'; a.href = 'research.html#' + RID[L.n];
+    a.style.left = (456 / 820 * 100) + '%';
+    a.innerHTML = `<span class="n">${L.n}</span><span class="k">${L.k}</span><span class="e">${L.e}</span>`;
+    labelsEl.appendChild(a);
+    return a;
+  });
+  // research list mirrors the layers (top of stack = 04)
+  LAYERS.forEach((L, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a class="ra" id="ra-${L.n}" href="research.html#${RID[L.n]}"><span class="n">${L.n}</span><span><b>${L.k}</b><em>${L.e}</em><p>${L.d}</p></span></a>`;
+    raList.appendChild(li);
+  });
+  const raEls = [...raList.querySelectorAll('.ra')];
+  let focus = null;
+  const setFocus = i => { focus = i; labelEls.forEach((el, j) => el.classList.toggle('on', j === i)); raEls.forEach((el, j) => el.classList.toggle('on', j === i)); if (!running) kick(); };
+  [...labelEls, ...raEls].forEach((el, idx) => {
+    const i = idx % 4;
+    el.addEventListener('mouseenter', () => setFocus(i));
+    el.addEventListener('mouseleave', () => setFocus(null));
+    el.addEventListener('focus', () => setFocus(i));
+    el.addEventListener('blur', () => setFocus(null));
+  });
+
+  // ---------- loop control ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pauseBtn = document.getElementById('pause');
+  let clock = 0, anim = 0, last = null, paused = false, visible = true, running = false, settle = 0;
+
+  function frame(now) {
+    const dt = last == null ? 0 : Math.min(.05, (now - last) / 1000);
+    last = now;
+    const moving = !paused && visible && !reduce.matches;
+    if (moving && focus == null) clock += dt;
+    if (moving) anim += dt;
+    const s = approach(target(clock, focus), dt || 1 / 60);
+    render(s, anim);
+    // keep running while animating, or briefly after a pause/hover change so it settles
+    settle = moving ? 0 : settle + dt;
+    if (moving || settle < .8) { running = true; requestAnimationFrame(frame); }
+    else { running = false; last = null; }
+  }
+  function kick() { if (!running) { running = true; last = null; settle = 0; requestAnimationFrame(frame); } }
+
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', paused);
+    pauseBtn.querySelector('span').textContent = paused ? '재생' : '일시정지';
+    kick();
+  });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(document.getElementById('stage'));
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+
+  const qt = parseFloat(new URLSearchParams(location.search).get('t'));
+  if (!isNaN(qt)) { clock = qt; paused = true; pauseBtn.setAttribute('aria-pressed', true); pauseBtn.querySelector('span').textContent = '재생'; }
+
+  function applyReduce() {
+    if (reduce.matches) { clock = INTRO + 8; pauseBtn.hidden = true; } else pauseBtn.hidden = false;
+    kick();
+  }
+  reduce.addEventListener('change', applyReduce);
+  applyReduce();
+})();
+</script>
+</body>
+</html>

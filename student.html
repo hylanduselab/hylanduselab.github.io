@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구성원 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html" aria-current="page">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { MEMBERS, DEG, esc, photo, recordsOf, eventOf, personLink } = window.LAB;
+  const id = new URLSearchParams(location.search).get('id');
+  const i = Math.max(0, MEMBERS.findIndex(m => m.id === id));
+  const m = MEMBERS[i];
+  const { papers, talks } = recordsOf(m);
+  document.title = `${m.ko} — LAND USE LAB`;
+
+  const authors = list => list.map(n => personLink(n, m.ko)).join(', ');
+  const venue = p => { const e = eventOf(p); return e ? `<a href="news-item.html?id=${e.id}">${p.v[0]}</a>` : p.v[0]; };
+  const sec = (title, inner) => `<section class="sec"><h2>${title}</h2><div>${inner}</div></section>`;
+  const none = t => `<p class="none">${t}</p>`;
+  const first = p => p.a[0] === m.ko;
+
+  const talkList = talks.map(p => `<li data-first="${first(p)}">${esc(p.t)}${p.award ? `<a class="award" href="award.html?id=${p.award.id}">${p.w}</a>` : ''}
+      <span class="meta">${authors(p.a)} · ${venue(p)}, ${p.v[1]}</span></li>`).join('');
+  const nFirst = talks.filter(first).length;
+  const filter = talks.length > 1 && nFirst && nFirst < talks.length
+    ? `<div class="fil" role="group" aria-label="저자 구분">
+        <button type="button" data-f="all" aria-pressed="true">전체 ${talks.length}</button>
+        <button type="button" data-f="true" aria-pressed="false">제1저자 ${nFirst}</button>
+        <button type="button" data-f="false" aria-pressed="false">공동저자 ${talks.length - nFirst}</button></div>` : '';
+
+  const prev = MEMBERS[(i + MEMBERS.length - 1) % MEMBERS.length], next = MEMBERS[(i + 1) % MEMBERS.length];
+
+  document.getElementById('main').innerHTML = `
+  <section class="page-head">
+    <div class="wrap stu-head">
+      ${photo(m)}
+      <div>
+        <p class="crumb"><a href="people.html">People</a> · ${DEG[m.deg][0]}</p>
+        <h1 class="page-title" style="margin-bottom:6px">${esc(m.ko)} <span style="font-weight:500;color:var(--muted);font-size:.6em;letter-spacing:0">${esc(m.en)}</span></h1>
+        <p class="stu-deg">${DEG[m.deg][0]} · ${DEG[m.deg][2]}<br>엄선용 교수 연구팀</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    ${sec('연구 관심 분야', m.int.length ? `<div class="tags">${m.int.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : none('준비 중'))}
+    ${sec('소개', none('준비 중'))}
+    ${sec('학력', none('준비 중'))}
+    ${sec('논문', papers.length ? `<ul class="recs">${papers.map(p => `<li><a class="ul" href="publication.html?id=${p.id}">${esc(p.t)}</a>
+        <span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li>`).join('')}</ul>` : none('준비 중'))}
+    ${sec('학회 발표', talks.length ? filter + `<ul class="recs" id="talks">${talkList}</ul>` : none('준비 중'))}
+    <nav class="pn" aria-label="다른 구성원">
+      <a href="student.html?id=${prev.id}"><small>← 이전</small>${esc(prev.ko)}</a>
+      <a class="mid" href="people.html">전체 구성원</a>
+      <a class="nx" href="student.html?id=${next.id}"><small>다음 →</small>${esc(next.ko)}</a>
+    </nav>
+  </div>`;
+
+  const fil = document.querySelector('.fil');
+  if (fil) fil.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('#talks li').forEach(li => { li.hidden = b.dataset.f !== 'all' && li.dataset.first !== b.dataset.f; });
+  });
+})();
+</script>
+</body>
+</html>

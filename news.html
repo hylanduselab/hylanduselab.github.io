@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소식 — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="awards.html">Awards</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">News</p>
+      <h1 class="page-title">소식</h1>
+      <p class="page-lead">논문 게재, 수상, 학회 발표와 연구실의 여러 활동을 전합니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="분류" id="fil"></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { NEWS, fmtDate } = window.LAB;
+  const tag = t => `<span class="ntag t-${t}">${t}</span>`;
+  const yearsOf = list => [...new Set(list.map(x => x.date.slice(0, 4)))];
+  const post = n => `<article class="post" id="${n.id}" data-tags="${n.tags.join(' ')}">
+      <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(tag).join('')}</p>
+      <p>${n.html}</p></article>`;
+  const CATS = ['논문', '수상', '학회', '기타'];
+  document.getElementById('list').innerHTML = yearsOf(NEWS).map(y =>
+    `<section class="feed-grp"><h2>${y}</h2><div>${NEWS.filter(n => n.date.startsWith(y)).map(post).join('')}</div></section>`).join('');
+  const fil = document.getElementById('fil');
+  const count = c => NEWS.filter(n => !c || n.tags.includes(c)).length;
+  fil.innerHTML = [['', '전체'], ...CATS.map(c => [c, c])].map(([c, l], i) =>
+    `<button type="button" data-c="${c}" aria-pressed="${i === 0}">${l}<span class="c">${count(c)}</span></button>`).join('');
+  const apply = c => {
+    fil.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+    document.querySelectorAll('.post').forEach(p => { p.hidden = c && !p.dataset.tags.split(' ').includes(c); });
+    document.querySelectorAll('.feed-grp').forEach(g => { g.hidden = !g.querySelector('.post:not([hidden])'); });
+  };
+  fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { apply(b.dataset.c); history.replaceState(null, '', b.dataset.c ? '#' + b.dataset.c : location.pathname); } });
+  const h = decodeURIComponent(location.hash.slice(1)); if (CATS.includes(h)) apply(h);
+})();
+</script>
+</body>
+</html>
