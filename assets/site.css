@@ -596,7 +596,8 @@ nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 /* sections below */
 .jn-sec { padding: 52px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
 .jn-sec:last-child { border-bottom: 0; padding-bottom: 72px; }
-.jn-sec#apply { padding-bottom: 14px; }
+.jn-sec#apply { padding-bottom: 0; }
+#apply .jn-flow li:last-child { padding-bottom: 8px; }
 .jn-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .jn-cards li { border-top: 2px solid var(--teal); padding-top: 16px; }
 .jn-cards .n { font-size: 20px; color: #0E4A84; margin: 0; line-height: 1; }
