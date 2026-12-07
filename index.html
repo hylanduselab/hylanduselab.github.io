@@ -45,7 +45,7 @@
     <figure class="scene" style="margin:0">
       <div class="stage" id="stage">
         <svg id="svg" viewBox="0 0 820 640" role="img" aria-labelledby="sceneTitle">
-          <title id="sceneTitle">도시를 토지이용, 이동, 생활시설, 재해 위험의 네 층으로 나누어 진단하는 모션그래픽</title>
+          <title id="sceneTitle">주거·상업·공업·녹지가 섞인 토지이용계획도를 바탕으로 이동, 시설 입지, 재해 위험을 보여주는 네 층 도식</title>
           <defs>
             <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#A9D4FF" stop-opacity=".38"/>
@@ -62,6 +62,7 @@
       <figcaption class="scene-foot">
         <span>층을 선택하면 해당 연구 분야로 이동합니다.</span>
         <button class="pause" id="pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>일시정지</span></button>
+        <ul class="land-use-legend" id="land-use-legend" aria-label="1층 토지이용 범례"></ul>
       </figcaption>
     </figure>
   </section>
@@ -107,9 +108,9 @@
   // ---------- palette & helpers ----------
   // scene colours on the Hanyang Blue band (white blocks on blue, like the logo)
   const T = {
-    line: '#C7E4FF', edge: '#092B50', ground: '#123C65', parcel: '#1B5486', parcelOp: .3, parkA: '#205783', parkB: '#3278AE', parkK: .7,
-    bTop: '#FFFFFF', bLeft: '#D7E8FB', bRight: '#A7C5E5', bStroke: .45, res: '#9FC4EB', com: '#73ACE5',
-    tTop: '#FFFFFF', tTopX: '#E8F3FF', tLeft: '#EDF5FE', tRight: '#BFD7F0', podL: '#6CA9E3', podR: '#4E85B8', tree: '#A9D4FF',
+    line: '#C7E4FF', edge: '#092B50', ground: '#123C65', parcel: '#1B5486', parcelOp: .5,
+    bTop: '#FFFFFF', bLeft: '#D7E8FB', bRight: '#A7C5E5', bStroke: .55,
+    tTop: '#FFFFFF', tTopX: '#E8F3FF', tLeft: '#EDF5FE', tRight: '#BFD7F0', podL: '#6CA9E3', podR: '#4E85B8', tree: '#8CD8A7',
     plate: '#0E4A84', plateOp: .84, plateStroke: '#9FCFFF', plateStrokeOp: .55, road: '#78ABDB', transit: '#FFFFFF',
     stFill: '#0E4A84', stStroke: '#FFFFFF', facFill: '#FFFFFF', facStroke: '#0E4A84', cov: .13, hazard: '#C7E4FF', hatch: '#C7E4FF', hatchOp: .35,
     mint: '#A9D4FF', red: '#FF6B72', leader: '#C7E4FF',
@@ -138,11 +139,21 @@
   const path = (arr, z, attrs) => `<path d="${arr.map((q, i) => (i ? 'L' : 'M') + P(q[0], q[1], z).map(f1).join(' ')).join(' ')}" ${attrs}/>`;
 
   // ---------- city data (plate is 8 × 8; roads at 2.6 and 5.4) ----------
-  // u: land use → res | com | tower | podium
+  const LAND_USES = {
+    res: { label: '주거', color: '#A8CBF5' },
+    com: { label: '상업', color: '#EF929C' },
+    ind: { label: '공업', color: '#D5BAF2' },
+    park: { label: '녹지', color: '#80CDA1' },
+  };
+  const BLOCKS = [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]];
+  // Rows follow y; columns follow x. The spaces between blocks are roads.
+  const ZONES = [['res', 'com', 'ind'], ['res', 'com', 'com'], ['park', 'res', 'res']];
+  document.getElementById('land-use-legend').innerHTML = Object.values(LAND_USES).map(({ label, color }) =>
+    `<li><span aria-hidden="true" style="--swatch:${color}"></span>${label}</li>`).join('');
   const B = [
     [.45, .45, .85, .85, 1.6, 'res'], [1.45, .45, .8, .8, 2.2, 'res'], [.45, 1.45, .8, .8, 1.2, 'res'], [1.45, 1.45, .8, .8, 1.0, 'res'],
     [2.95, .45, 2.1, .9, 2.6, 'com'], [2.95, 1.5, .9, .8, 1.4, 'com'], [4.1, 1.5, .95, .8, 1.8, 'com'],
-    [5.75, .45, .8, 1.8, 1.3, 'res'], [6.75, .45, .8, .8, 1.9, 'res'], [6.75, 1.45, .8, .8, 1.1, 'res'],
+    [5.75, .45, 1.8, 1.03, .82, 'ind'], [5.75, 1.67, 1.35, .55, .62, 'ind'],
     [.45, 2.95, 1.8, .8, 1.5, 'res'], [.45, 4.0, .8, 1.05, 1.1, 'res'], [1.45, 4.0, .8, 1.05, 1.7, 'res'],
     [3.05, 3.05, 1.9, 1.9, .45, 'podium'],
     [5.75, 2.95, 1.8, .9, 2.0, 'com'], [5.75, 4.1, .85, .95, 1.2, 'com'], [6.75, 4.1, .8, .95, 1.5, 'com'],
@@ -150,7 +161,7 @@
     [5.75, 5.75, .8, .8, .8, 'res'], [7.0, 7.0, .6, .6, .7, 'res'],
   ].map(([x, y, w, d, h, u], i) => ({ x, y, w, d, h, u, i }));
   const TOWER = { x: 3.6, y: 3.6, w: .8, d: .8, h: 4.8 };
-  const PARK = [.25, 5.55, 2.2, 2.2];
+  const PODIUM = B.find(b => b.u === 'podium');
   const TREES = [[.8, 6.0], [1.7, 6.2], [1.0, 7.0], [1.95, 7.2], [.55, 7.45]];
   const DIAG = [6.65, 6.65];                       // diagnosed point
   const FAC = [[1.3, 1.3], [4.0, 1.15], [6.6, 1.3], [1.35, 4.0], [6.7, 3.6], [1.2, 6.7], [4.0, 6.6]];
@@ -236,19 +247,24 @@
       const op = dim(0);
       g += `<g opacity="${op.toFixed(3)}">`;
       g += quad(-.15, -.15, 0, 8.3, 8.3, `fill="${T.ground}" stroke="${T.line}" stroke-opacity=".35" stroke-width="1"`);
-      for (const bx of [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]]) for (const by of [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]])
-        g += quad(bx[0], by[0], 0, bx[1] - bx[0], by[1] - by[0], `fill="${T.parcel}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".8"`);
-      g += quad(PARK[0], PARK[1], .001, PARK[2], PARK[3], `fill="${mix(T.parkA, T.parkB, T.parkK + (1 - T.parkK) * e)}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".8"`);
+      for (let y = 0; y < BLOCKS.length; y++) {
+        for (let x = 0; x < BLOCKS.length; x++) {
+          const [x0, x1] = BLOCKS[x], [y0, y1] = BLOCKS[y];
+          const zone = LAND_USES[ZONES[y][x]];
+          const fill = mix(T.parcel, zone.color, lerp(.48, .72, e));
+          g += quad(x0, y0, 0, x1 - x0, y1 - y0, `fill="${fill}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".9"`);
+        }
+      }
       const flat = lerp(1, .13, eio(e));
       for (const b of DRAW) {
         if (b.u === 'tower') {
-          g += drawBox(TOWER, .45 * s.rise[13] * flat, Math.max(.06, TOWER.h * s.towerRise * flat), mix(T.tTop, T.tTopX, e), T.tLeft, T.tRight, .9);
+          g += drawBox(TOWER, PODIUM.h * s.rise[PODIUM.i] * flat, Math.max(.06, TOWER.h * s.towerRise * flat), mix(T.tTop, T.tTopX, e), T.tLeft, T.tRight, .9);
           continue;
         }
         const h = Math.max(.05, b.h * s.rise[b.i] * flat);
         if (b.u === 'podium') { g += drawBox(b, 0, h, T.mint, T.podL, T.podR, .45); continue; }
-        const lu = b.u === 'com' ? T.com : T.res;
-        g += drawBox(b, 0, h, mix(T.bTop, lu, e), mix(T.bLeft, lu, e * .6), mix(T.bRight, lu, e * .5), T.bStroke);
+        const lu = LAND_USES[b.u].color;
+        g += drawBox(b, 0, h, mix(T.bTop, lu, lerp(.64, .28, e)), mix(T.bLeft, lu, .42), mix(T.bRight, lu, .28), T.bStroke);
       }
       for (const [tx, ty] of TREES) { const [cx, cy] = P(tx, ty, 0); const r = 5 * s.rise[3]; g += `<circle cx="${f1(cx)}" cy="${f1(cy - r)}" r="${f1(r)}" fill="${T.tree}"/>`; }
       g += '</g>';

@@ -63,7 +63,10 @@
   .lbl .k { font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .lbl .e { display: block; font-size: 11.5px; color: var(--muted); margin-left: 23px; }
   .lbl:hover .k, .lbl.on .k { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
-  .scene-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .scene-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .land-use-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; flex-basis: 100%; list-style: none; padding: 0; margin: 0; color: var(--ink); }
+  .land-use-legend li { display: inline-flex; align-items: center; gap: 5px; }
+  .land-use-legend span { width: 10px; height: 10px; background: var(--swatch); border: 1px solid rgba(255,255,255,.58); border-radius: 2px; }
   .pause {
     font: inherit; font-size: 12.5px; color: var(--muted); background: none; border: 1px solid var(--line);
     border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center;
