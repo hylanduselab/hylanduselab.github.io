@@ -21,7 +21,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Award</a></li>
+        <li><a href="conference.html">Conference</a></li>
         <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html" aria-current="page">News</a></li>
       </ul>
@@ -41,10 +41,16 @@
 </footer>
 
 <script src="assets/lab-data.js"></script>
+<script src="assets/news-board.js"></script>
 <script>
 (() => {
   const { EVENTS, PAPERS, fmtDate, personLink, esc } = window.LAB;
-  const id = new URLSearchParams(location.search).get('id');
+  const params = new URLSearchParams(location.search);
+  if (params.has('post')) {
+    window.renderNewsPost(params.get('post'));
+    return;
+  }
+  const id = params.get('id');
   const i = Math.max(0, EVENTS.findIndex(e => e.id === id));
   const e = EVENTS[i];
   document.title = `${e.title} — LAND USE LAB`;

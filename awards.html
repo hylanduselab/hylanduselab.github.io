@@ -21,7 +21,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html" aria-current="page">Award</a></li>
+        <li><a href="conference.html" aria-current="page">Conference</a></li>
         <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html">News</a></li>
       </ul>
@@ -34,14 +34,17 @@
 <main>
   <section class="page-head">
     <div class="wrap">
-      <p class="crumb">Awards</p>
+      <p class="crumb">Conference</p>
       <h1 class="page-title">수상</h1>
       <p class="page-lead">연구실 구성원이 학술대회와 학회에서 받은 상입니다.</p>
     </div>
   </section>
 
   <div class="wrap">
-    <p class="src-note" style="margin-top:28px">기존 홈페이지 수상 목록과 인계서의 추가 확인 자료를 옮겼습니다.<span class="chk">수상 표기 검증 전</span></p>
+    <nav class="tabs conference-tabs" aria-label="학술활동 분류">
+      <a href="conference.html">Conference <span class="c" id="conference-count"></span></a>
+      <a href="awards.html" aria-current="page">Award <span class="c" id="award-count"></span></a>
+    </nav>
     <div id="list"></div>
   </div>
 </main>
@@ -56,7 +59,9 @@
 <script src="assets/lab-data.js"></script>
 <script>
 (() => {
-  const { AWARDS, fmtDate, personLink, esc } = window.LAB;
+  const { EVENTS, AWARDS, fmtDate, personLink, esc } = window.LAB;
+  document.getElementById('conference-count').textContent = EVENTS.filter(event => event.tags.includes('학회')).length;
+  document.getElementById('award-count').textContent = AWARDS.length;
   const yearsOf = list => [...new Set(list.map(x => x.date.slice(0, 4)))];
   const row = a => `<li class="arow award-row"><time datetime="${a.date}">${fmtDate(a.date)}</time>
       <div><a class="go-row" href="award.html?id=${a.id}"><span class="aw">${a.w}</span><span class="t">${esc(a.talk.t)}</span></a>

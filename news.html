@@ -21,7 +21,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Award</a></li>
+        <li><a href="conference.html">Conference</a></li>
         <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html" aria-current="page">News</a></li>
       </ul>
@@ -34,16 +34,25 @@
 <main>
   <section class="page-head">
     <div class="wrap">
-      <p class="crumb">News</p>
-      <h1 class="page-title">소식</h1>
+      <h1 class="page-title">News</h1>
       <p class="page-lead">논문 게재, 수상, 학회 발표와 연구실의 여러 활동을 전합니다.</p>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="tabs" role="group" aria-label="분류" id="fil"></div>
-    <div id="list"></div>
-  </div>
+  <section class="wrap news-board" aria-label="News 게시판">
+    <form class="news-search" id="news-search" role="search">
+      <label class="sr-only" for="news-category">분류</label>
+      <select id="news-category">
+        <option value="">전체</option>
+        <option>논문</option><option>수상</option><option>학회</option><option>기타</option>
+      </select>
+      <label class="sr-only" for="news-query">검색어</label>
+      <input type="search" id="news-query" placeholder="제목·내용 검색">
+      <button type="submit">검색</button>
+      <p id="news-count" role="status"></p>
+    </form>
+    <div id="news-board-list"></div>
+  </section>
 </main>
 
 <footer>
@@ -54,30 +63,6 @@
 </footer>
 
 <script src="assets/lab-data.js"></script>
-<script>
-(() => {
-  const { NEWS, fmtDate, newsTitle, esc } = window.LAB;
-  const tag = t => `<span class="ntag t-${t}">${t}</span>`;
-  const yearsOf = list => [...new Set(list.map(x => x.date.slice(0, 4)))];
-  const post = n => `<article class="post" id="${n.id}" data-tags="${n.tags.join(' ')}">
-      <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(tag).join('')}</p>
-      <h3 class="news-entry-title"><a href="${esc(n.href)}">${esc(newsTitle(n))}</a></h3>
-      <p>${n.summary ? esc(n.summary) : n.html}</p></article>`;
-  const CATS = ['논문', '수상', '학회', '기타'];
-  document.getElementById('list').innerHTML = yearsOf(NEWS).map(y =>
-    `<section class="feed-grp"><h2>${y}</h2><div>${NEWS.filter(n => n.date.startsWith(y)).map(post).join('')}</div></section>`).join('');
-  const fil = document.getElementById('fil');
-  const count = c => NEWS.filter(n => !c || n.tags.includes(c)).length;
-  fil.innerHTML = [['', '전체'], ...CATS.map(c => [c, c])].map(([c, l], i) =>
-    `<button type="button" data-c="${c}" aria-pressed="${i === 0}">${l}<span class="c">${count(c)}</span></button>`).join('');
-  const apply = c => {
-    fil.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
-    document.querySelectorAll('.post').forEach(p => { p.hidden = c && !p.dataset.tags.split(' ').includes(c); });
-    document.querySelectorAll('.feed-grp').forEach(g => { g.hidden = !g.querySelector('.post:not([hidden])'); });
-  };
-  fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { apply(b.dataset.c); history.replaceState(null, '', b.dataset.c ? '#' + b.dataset.c : location.pathname); } });
-  const h = decodeURIComponent(location.hash.slice(1)); if (CATS.includes(h)) apply(h);
-})();
-</script>
+<script src="assets/news-board.js"></script>
 </body>
 </html>

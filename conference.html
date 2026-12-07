@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference — LAND USE LAB</title>
+<link rel="icon" href="assets/logo-icon-original.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site-navigation.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="LAND USE LAB 홈">
+      <img src="assets/logo-icon-original.svg" alt="">
+      <div><b>LAND USE LAB</b><span>한양대학교 토지이용연구실</span></div>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="conference.html" aria-current="page">Conference</a></li>
+        <li><a href="photo.html">Photo</a></li>
+        <li><a href="news.html">News</a></li>
+      </ul>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">Conference</h1>
+      <p class="page-lead">학술대회 참가와 발표 기록</p>
+    </div>
+  </section>
+  <div class="wrap conference-page">
+    <nav class="tabs conference-tabs" aria-label="학술활동 분류">
+      <a href="conference.html" aria-current="page">Conference <span class="c" id="conference-count"></span></a>
+      <a href="awards.html">Award <span class="c" id="award-count"></span></a>
+    </nav>
+    <div id="conference-list"></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>LAND USE LAB · 한양대학교 도시대학원 토지이용연구실</span>
+    <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
+  </div>
+</footer>
+<script src="assets/lab-data.js"></script>
+<script src="assets/conference.js"></script>
+</body>
+</html>

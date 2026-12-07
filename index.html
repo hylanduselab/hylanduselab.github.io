@@ -21,7 +21,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Award</a></li>
+        <li><a href="conference.html">Conference</a></li>
         <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html">News</a></li>
       </ul>
@@ -66,7 +66,7 @@
 
   <section class="wrap home-news" aria-labelledby="home-news-title">
     <div class="home-news-head">
-      <h2 id="home-news-title">NEWS</h2>
+      <h2 id="home-news-title">News</h2>
       <a href="news.html">전체 보기 <span aria-hidden="true">→</span></a>
     </div>
     <ul id="newslist"></ul>
@@ -92,7 +92,7 @@
 (() => {
   const { NEWS, fmtDate, newsTitle, firstSentence, esc } = window.LAB;
   document.getElementById('newslist').innerHTML = NEWS.slice(0, 4).map(n => `<li>
-    <a href="${esc(n.href)}">
+    <a href="news-item.html?post=${encodeURIComponent(n.id)}">
       <div><h3>${esc(newsTitle(n))}</h3><p>${esc(n.summary || firstSentence(n.html))}</p></div>
       <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>
     </a>

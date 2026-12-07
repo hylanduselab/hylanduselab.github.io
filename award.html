@@ -21,7 +21,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html" aria-current="page">Award</a></li>
+        <li><a href="conference.html" aria-current="page">Conference</a></li>
         <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html">News</a></li>
       </ul>
@@ -56,7 +56,7 @@
   const prev = AWARDS[i + 1], next = AWARDS[i - 1];
   document.getElementById('main').innerHTML = `
   <section class="page-head"><div class="wrap">
-    <p class="crumb"><a href="awards.html">Awards</a></p>
+    <p class="crumb"><a href="conference.html">Conference</a> / <a href="awards.html">Award</a></p>
     <div>${tag('수상')}</div>
     <h1 class="page-title rec-title">${a.w}</h1>
     <p class="page-lead" style="margin:0 0 16px">${esc(a.talk.t)}</p>
