@@ -62,7 +62,6 @@
       <figcaption class="scene-foot">
         <span>층을 선택하면 해당 연구 분야로 이동합니다.</span>
         <button class="pause" id="pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>일시정지</span></button>
-        <ul class="land-use-legend" id="land-use-legend" aria-label="1층 토지이용 범례"></ul>
       </figcaption>
     </figure>
   </section>
@@ -139,17 +138,15 @@
   const path = (arr, z, attrs) => `<path d="${arr.map((q, i) => (i ? 'L' : 'M') + P(q[0], q[1], z).map(f1).join(' ')).join(' ')}" ${attrs}/>`;
 
   // ---------- city data (plate is 8 × 8; roads at 2.6 and 5.4) ----------
-  const LAND_USES = {
-    res: { label: '주거', color: '#F6D36E' },
-    com: { label: '상업', color: '#EF929C' },
-    ind: { label: '공업', color: '#D5BAF2' },
-    park: { label: '녹지', color: '#80CDA1' },
+  const LAND_USE_COLORS = {
+    res: '#F6D36E',
+    com: '#EF929C',
+    ind: '#D5BAF2',
+    park: '#80CDA1',
   };
   const BLOCKS = [[.25, 2.45], [2.75, 5.25], [5.55, 7.75]];
   // Rows follow y; columns follow x. The spaces between blocks are roads.
   const ZONES = [['res', 'com', 'ind'], ['res', 'com', 'com'], ['park', 'res', 'res']];
-  document.getElementById('land-use-legend').innerHTML = Object.values(LAND_USES).map(({ label, color }) =>
-    `<li><span aria-hidden="true" style="--swatch:${color}"></span>${label}</li>`).join('');
   const B = [
     [.45, .45, .85, .85, 1.6, 'res'], [1.45, .45, .8, .8, 2.2, 'res'], [.45, 1.45, .8, .8, 1.2, 'res'], [1.45, 1.45, .8, .8, 1.0, 'res'],
     [2.95, .45, 2.1, .9, 2.6, 'com'], [2.95, 1.5, .9, .8, 1.4, 'com'], [4.1, 1.5, .95, .8, 1.8, 'com'],
@@ -250,8 +247,8 @@
       for (let y = 0; y < BLOCKS.length; y++) {
         for (let x = 0; x < BLOCKS.length; x++) {
           const [x0, x1] = BLOCKS[x], [y0, y1] = BLOCKS[y];
-          const zone = LAND_USES[ZONES[y][x]];
-          const fill = mix(T.parcel, zone.color, lerp(.48, .72, e));
+          const zoneColor = LAND_USE_COLORS[ZONES[y][x]];
+          const fill = mix(T.parcel, zoneColor, lerp(.48, .72, e));
           g += quad(x0, y0, 0, x1 - x0, y1 - y0, `fill="${fill}" stroke="${T.line}" stroke-opacity="${T.parcelOp}" stroke-width=".9"`);
         }
       }
@@ -263,7 +260,7 @@
         }
         const h = Math.max(.05, b.h * s.rise[b.i] * flat);
         if (b.u === 'podium') { g += drawBox(b, 0, h, T.mint, T.podL, T.podR, .45); continue; }
-        const lu = LAND_USES[b.u].color;
+        const lu = LAND_USE_COLORS[b.u];
         g += drawBox(b, 0, h, mix(T.bTop, lu, lerp(.64, .28, e)), mix(T.bLeft, lu, .42), mix(T.bRight, lu, .28), T.bStroke);
       }
       for (const [tx, ty] of TREES) { const [cx, cy] = P(tx, ty, 0); const r = 5 * s.rise[3]; g += `<circle cx="${f1(cx)}" cy="${f1(cy - r)}" r="${f1(r)}" fill="${T.tree}"/>`; }
