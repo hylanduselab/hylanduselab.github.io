@@ -6,6 +6,7 @@
 <title>LAND USE LAB — 한양대학교 토지이용연구실</title>
 <link rel="icon" href="assets/logo-icon-original.svg">
 <link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site-navigation.js"></script>
 </head>
 <body>
 <header>
@@ -16,14 +17,13 @@
     </a>
     <nav aria-label="주 메뉴">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Awards</a></li>
+        <li><a href="awards.html">Award</a></li>
+        <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html">News</a></li>
-        <li><a href="join.html">Join</a></li>
       </ul>
     </nav>
     <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
@@ -64,15 +64,12 @@
   </section>
   </div>
 
-  <section class="wrap cols">
-    <div id="research">
-      <h2>Research <a href="research.html">전체 보기 →</a></h2>
-      <ul class="list" id="ralist"></ul>
+  <section class="wrap home-news" aria-labelledby="home-news-title">
+    <div class="home-news-head">
+      <h2 id="home-news-title">NEWS</h2>
+      <a href="news.html">전체 보기 <span aria-hidden="true">→</span></a>
     </div>
-    <div id="news">
-      <h2>Latest News <a href="news.html">전체 보기 →</a></h2>
-      <ul class="list" id="newslist"></ul>
-    </div>
+    <ul id="newslist"></ul>
   </section>
 
   <section class="wrap quick">
@@ -91,12 +88,15 @@
 
 <script src="assets/lab-data.js"></script>
 <script>
-// Latest News: newest four posts from the same data as the News page
+// Show the latest four entries from the shared News data.
 (() => {
-  const { NEWS, fmtDate, firstSentence, esc } = window.LAB;
-  document.getElementById('newslist').innerHTML = NEWS.slice(0, 4).map(n => `<li class="news"><a href="${n.href}">
-      <time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-      <p>${esc(firstSentence(n.html))}</p></a></li>`).join('');
+  const { NEWS, fmtDate, newsTitle, firstSentence, esc } = window.LAB;
+  document.getElementById('newslist').innerHTML = NEWS.slice(0, 4).map(n => `<li>
+    <a href="${esc(n.href)}">
+      <div><h3>${esc(newsTitle(n))}</h3><p>${esc(n.summary || firstSentence(n.html))}</p></div>
+      <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>
+    </a>
+  </li>`).join('');
 })();
 </script>
 <script>
@@ -434,7 +434,6 @@
   const gEl = document.getElementById('g');
   const stageEl = document.getElementById('stage');
   const labelsEl = document.getElementById('labels');
-  const raList = document.getElementById('ralist');
   const RID = Object.fromEntries(window.LAB.RESEARCH.map(r => [r.n, r.id]));   // layer → Research page section
   const labelEls = LAYERS.map((L, i) => {
     const a = document.createElement('a');
@@ -444,17 +443,13 @@
     labelsEl.appendChild(a);
     return a;
   });
-  // research list mirrors the layers (top of stack = 04)
-  LAYERS.forEach((L, i) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<a class="ra" id="ra-${L.n}" href="research.html#${RID[L.n]}"><span class="n">${L.n}</span><span><b>${L.k}</b><em>${L.e}</em><p>${L.d}</p></span></a>`;
-    raList.appendChild(li);
-  });
-  const raEls = [...raList.querySelectorAll('.ra')];
   let focus = null;
-  const setFocus = i => { focus = i; labelEls.forEach((el, j) => el.classList.toggle('on', j === i)); raEls.forEach((el, j) => el.classList.toggle('on', j === i)); if (!running) kick(); };
-  [...labelEls, ...raEls].forEach((el, idx) => {
-    const i = idx % 4;
+  const setFocus = i => {
+    focus = i;
+    labelEls.forEach((el, j) => el.classList.toggle('on', j === i));
+    if (!running) kick();
+  };
+  labelEls.forEach((el, i) => {
     el.addEventListener('mouseenter', () => setFocus(i));
     el.addEventListener('mouseleave', () => setFocus(null));
     el.addEventListener('focus', () => setFocus(i));

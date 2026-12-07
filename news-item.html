@@ -6,6 +6,7 @@
 <title>소식 — LAND USE LAB</title>
 <link rel="icon" href="assets/logo-icon-original.svg">
 <link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site-navigation.js"></script>
 </head>
 <body>
 <header>
@@ -16,14 +17,13 @@
     </a>
     <nav aria-label="주 메뉴">
       <ul>
-        <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Awards</a></li>
+        <li><a href="awards.html">Award</a></li>
+        <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html" aria-current="page">News</a></li>
-        <li><a href="join.html">Join</a></li>
       </ul>
     </nav>
     <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
@@ -75,7 +75,13 @@
   // the news article doubles as the overview; the generated sentence is the fallback
   const rel = window.LAB.newsFor({ event: e.id });
   if (rel.length) summary = rel[0].html.replace(/ \(<a href="news-item\.html[^)]*\)\.$/, '.');
-  body += sec('개요', `<p class="rich">${summary}</p><p class="none" style="margin-top:10px">행사 후기 준비 중</p>`);
+  const article = rel.find(n => n.prizes);
+  if (article) {
+    body += sec('개요', `<p class="rich">${esc(article.html)}</p><p class="src-note"><a class="ul" href="${esc(article.source)}" target="_blank" rel="noopener noreferrer">학회 공식 행사 후기 ↗</a></p>`);
+    body += sec('발표 및 수상', `<p>${esc(article.participation)}</p><ul class="recs">${article.prizes.map(([name, title]) =>
+        `<li><strong>${esc(name)}</strong> <span class="award">우수논문상</span><span class="meta">${esc(title)}</span></li>`).join('')}</ul>`);
+  } else {
+      body += sec('개요', `<p class="rich">${summary}</p><p class="none" style="margin-top:10px">행사 후기 준비 중</p>`);
   if (e.talks.length) body += sec('발표 연구', `<ul class="recs">${[...e.awards, ...e.talks.filter(t => !t.w)].map(talk).join('')}</ul>`);
   if (e.paper !== undefined) { const p = PAPERS[e.paper];
     body += sec('논문', `<ul class="recs"><li>${esc(p.t)}<span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li></ul>`); }
@@ -83,6 +89,7 @@
   body += sec('사진', e.photos
     ? `<div class="gal">${Array.from({ length: e.photos }, (_, k) => `<div>사진 ${k + 1}</div>`).join('')}</div><p class="src-note">기존 홈페이지 사진 ${e.photos}장을 웹용으로 줄여 옮길 예정입니다.</p>`
     : `<p class="none">사진 없음</p>`);
+  }
 
   document.getElementById('main').innerHTML = `
   <section class="page-head">

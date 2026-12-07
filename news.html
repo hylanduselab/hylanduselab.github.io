@@ -6,6 +6,7 @@
 <title>소식 — LAND USE LAB</title>
 <link rel="icon" href="assets/logo-icon-original.svg">
 <link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site-navigation.js"></script>
 </head>
 <body>
 <header>
@@ -16,14 +17,13 @@
     </a>
     <nav aria-label="주 메뉴">
       <ul>
-        <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="awards.html">Awards</a></li>
+        <li><a href="awards.html">Award</a></li>
+        <li><a href="photo.html">Photo</a></li>
         <li><a href="news.html" aria-current="page">News</a></li>
-        <li><a href="join.html">Join</a></li>
       </ul>
     </nav>
     <div class="lang"><a href="#" aria-current="true">KO</a><span aria-hidden="true">/</span><a href="#">EN</a></div>
@@ -56,12 +56,13 @@
 <script src="assets/lab-data.js"></script>
 <script>
 (() => {
-  const { NEWS, fmtDate } = window.LAB;
+  const { NEWS, fmtDate, newsTitle, esc } = window.LAB;
   const tag = t => `<span class="ntag t-${t}">${t}</span>`;
   const yearsOf = list => [...new Set(list.map(x => x.date.slice(0, 4)))];
   const post = n => `<article class="post" id="${n.id}" data-tags="${n.tags.join(' ')}">
       <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time>${n.tags.map(tag).join('')}</p>
-      <p>${n.html}</p></article>`;
+      <h3 class="news-entry-title"><a href="${esc(n.href)}">${esc(newsTitle(n))}</a></h3>
+      <p>${n.summary ? esc(n.summary) : n.html}</p></article>`;
   const CATS = ['논문', '수상', '학회', '기타'];
   document.getElementById('list').innerHTML = yearsOf(NEWS).map(y =>
     `<section class="feed-grp"><h2>${y}</h2><div>${NEWS.filter(n => n.date.startsWith(y)).map(post).join('')}</div></section>`).join('');

@@ -236,6 +236,9 @@ window.LAB = (() => {
 
   // events: each one becomes a News report page. Conference talks are matched by event name.
   const EVENTS = [
+    { id: 'kpa-2026-fall', tags: ['학회', '수상'], name: '2026 대한국토·도시계획학회 추계학술대회',
+      title: '2026 Fall Joint Conference of KPA, October 30–31, 2026', from: '2026-10-30', to: '2026-10-31', place: '부산대학교 부산캠퍼스',
+      people: ['김승훈', '홍성경', '지혜원', '박사랑', '육준수', '윤종혁'] },
     { id: 'udi-2026-fall',   tags: ['학회'], name: '2026 한국도시설계학회 추계학술대회', from: '2026-10-16', to: '2026-10-17', chk: '장소 확인' },
     { id: 'kst-2026-fall',   tags: ['학회'], name: '2026 대한교통학회 추계학술대회', from: '2026-09-18', chk: '발표일·장소 확인 (수상일 기준)' },
     { id: 'apsa-2026', tags: ['학회'], name: 'International Conference Asian-Pacific Planning Societies 2026', from: '2026-08-19', to: '2026-08-21', place: 'Universitas Tarumanagara (인도네시아 자카르타)' },
@@ -301,6 +304,14 @@ window.LAB = (() => {
   const P = (id, txt) => L(`publication.html?id=${id}`, txt);                      // paper page
   const S = n => personLink(n);                                                     // student / faculty page
   const NEWS = [
+    { id: 'n-2026-kpa-fall', event: 'kpa-2026-fall', date: '2026-10-31', tags: ['학회', '수상'], href: 'news-item.html?id=kpa-2026-fall',
+      title: '2026 Fall Joint Conference of KPA, October 30–31, 2026',
+      summary: '토지이용연구실 학생 6명이 2026 대한국토·도시계획학회 추계학술대회에서 연구를 발표했으며, 홍성경·박사랑 학생이 우수논문상을 수상했습니다.',
+      html: '2026년 10월 30일(금)부터 31일(토)까지 부산대학교 부산캠퍼스에서 열린 대한국토·도시계획학회 추계학술대회에 참석했습니다. 이번 대회는 ‘글로벌 연결시대의 국토도시계획: 전환기 국토공간전략과 해양·관문도시의 재도약’을 주제로 열렸으며, 54개 세션에서 230여 편의 논문이 발표됐습니다. 대한국토·도시계획학회는 대한민국 도시계획 분야의 대표학회입니다.',
+      participation: '토지이용연구실에서는 김승훈, 홍성경, 지혜원, 박사랑, 육준수, 윤종혁 학생 6명이 연구를 발표했습니다. 이 가운데 홍성경 학생과 박사랑 학생이 우수논문상을 수상했습니다.',
+      prizes: [['홍성경', '학령인구 감소에 따른 초등학교 재배치 시나리오와 통학 접근성 변화 분석'],
+               ['박사랑', '전국 OD 기반 실제 이동생활권과 대중교통 생활권의 공간적 불일치 분석']],
+      source: 'https://www.kpa1959.or.kr/index.html?act=view&bbsno=25008&boardno=521&menuno=37&siteno=17&ztag=rO0ABXQALzxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTIxIiBza2luPSJmcmVlIj48L2NhbGw%2B' },
     { id: 'n-2026-jtg', date: '2026-12', tags: ['논문'], href: 'publication.html?id=kang-eom-2026-jtg',
       html: `${S('강민지')} 학생이 제1저자로 참여한 ${P('kang-eom-2026-jtg', '대중교통 다활동 접근성 취약 진단 연구')}가 <i>Journal of Transport Geography</i>에 게재되었습니다. 대중교통 접근성이 부족한 원인을 목적지(기회) 쪽과 대중교통 서비스 쪽으로 나누어 진단하는 방법을 제시했습니다.` },
     { id: 'n-2026-10-17', date: '2026-10-17', tags: ['학회', '수상'], href: `award.html?id=${awardOf('부산시 역세권').id}`,
@@ -335,8 +346,13 @@ window.LAB = (() => {
   NEWS.sort((x, y) => y.date.localeCompare(x.date));
   const text = html => html.replace(/<[^>]+>/g, '');
   const firstSentence = html => { const t = text(html); const i = t.indexOf('다. '); return i < 0 ? t : t.slice(0, i + 2); };
+  const newsTitle = n => n.title
+    || (n.href.startsWith('news-item.html?id=') && EVENTS.find(e => n.href === 'news-item.html?id=' + e.id)?.title)
+    || (n.href.startsWith('award.html?id=') && AWARDS.find(a => n.href === 'award.html?id=' + a.id)?.talk.t)
+    || (n.href.startsWith('publication.html?id=') && PUBS.find(p => n.href === 'publication.html?id=' + p.id)?.t)
+    || firstSentence(n.html);
   const newsFor = ({ event, pub, award }) => NEWS.filter(n =>
-    (event && n.html.includes(`news-item.html?id=${event}"`)) || (pub && n.html.includes(`publication.html?id=${pub}"`)) || (award && n.html.includes(`award.html?id=${award}"`)));
+    (event && (n.event === event || n.html.includes(`news-item.html?id=${event}"`))) || (pub && n.html.includes(`publication.html?id=${pub}"`)) || (award && n.html.includes(`award.html?id=${award}"`)));
 
   const recordsOf = m => ({
     papers: PAPERS.filter(p => p.a.includes(m.ko)),
@@ -366,5 +382,5 @@ window.LAB = (() => {
   ];
   for (const r of RESEARCH) for (const id of r.pubs) if (!PUBS.some(p => p.id === id)) console.error('RESEARCH: unknown pub', id);
 
-  return { SHEET_CSV, TIME, RESEARCH, MEMBERS, DEG, PAPERS, PUBS, TYPES, TALKS, EVENTS, AWARDS, NEWS, eventOf, awardOf, newsFor, firstSentence, fmtDate, personLink, recordsOf, esc, photo };
+  return { SHEET_CSV, TIME, RESEARCH, MEMBERS, DEG, PAPERS, PUBS, TYPES, TALKS, EVENTS, AWARDS, NEWS, eventOf, awardOf, newsFor, newsTitle, firstSentence, fmtDate, personLink, recordsOf, esc, photo };
 })();
