@@ -245,15 +245,7 @@ window.LAB = (() => {
       from: '2026-08-19', to: '2026-08-22', place: 'Universitas Tarumanagara (인도네시아 자카르타)',
       theme: '차세대 도시: 전 세계적으로 연결된 지속 가능한 도시의 미래 (Next-Gen Cities: Planning Globally Connected and Sustainable Urban Futures)',
       presenters: ['김승훈', '홍성경', '강민지', '이채원', '엄선용'],
-      gallery: [
-        ['icapps-2026-group.jpg', 'ICAPPS 학술대회 단체사진'],
-        ['icapps-2026-dinner-group.jpg', 'ICAPPS 참가자 식사 단체사진'],
-        ['icapps-2026-dinner-group-2.jpg', 'ICAPPS 참가자 식사 단체사진 2'],
-        ['icapps-2026-dinner-group-3.jpg', 'ICAPPS 참가자 식사 단체사진 3'],
-        ['icapps-2026-young-planners.jpg', 'ICAPPS 영플래너 행사 사진'],
-        ['icapps-2026-talk-hong.jpg', 'ICAPPS 홍성경 학생 발표 사진'],
-        ['icapps-2026-talk-kang.jpg', 'ICAPPS 강민지 학생 발표 사진'],
-      ] },
+    },
     { id: 'urs-2026-spring', tags: ['학회'], name: '2026 한국도시재생학회 춘계학술대회', from: '2026-05-08', place: '고려대학교 SK미래관' },
     { id: 'kpa-2026-spring', tags: ['학회'], name: '2026 대한국토도시계획학회 춘계학술대회', from: '2026-04-24', place: '과학기술컨벤션센터' },
     { id: 'udi-2026-spring', tags: ['학회'], name: '2026 한국도시설계학회 춘계학술대회', from: '2026-04-18', place: '광운대학교' },
@@ -270,7 +262,53 @@ window.LAB = (() => {
     { id: 'kst-2025-fall',   tags: ['학회'], name: '2025 대한교통학회 추계학술대회', from: '2025-09-25', to: '2025-09-27', place: '제주신화월드 랜딩컨벤션센터', photos: 3 },
     { id: 'ure-2025-spring', tags: ['학회'], name: '2025 한국도시부동산학회 춘계학술대회', from: '2025-05-24', place: '서울대학교' },
   ];
+  const PHOTO_ALBUMS = {
+    "kpa-2026-fall": { photos: [
+      ["kpa-2026-fall-group.jpg","2026 국토학회 추계학술대회 단체사진"],
+    ] },
+    "apsa-2026": { name: "ICAPPS 2026", photos: [
+      ["icapps-2026-photobooth.jpg","ICAPPS 단체 인생네컷"],
+      ["icapps-2026-group.jpg","ICAPPS 학술대회 단체사진"],
+      ["icapps-2026-dinner-group.jpg","ICAPPS 참가자 식사 단체사진"],
+      ["icapps-2026-dinner-group-2.jpg","ICAPPS 참가자 식사 단체사진 2"],
+      ["icapps-2026-dinner-group-3.jpg","ICAPPS 참가자 식사 단체사진 3"],
+      ["icapps-2026-young-planners.jpg","ICAPPS 영플래너 행사 사진"],
+      ["icapps-2026-talk-hong.jpg","ICAPPS 홍성경 학생 발표 사진"],
+      ["icapps-2026-talk-kang.jpg","ICAPPS 강민지 학생 발표 사진"],
+    ] },
+    "kpa-2026-spring": { photos: [
+      ["kpa-2026-spring-group.jpg","2026 국토학회 춘계학술대회 단체사진"],
+    ] },
+    "udi-2026-spring": { photos: [
+      ["udi-2026-spring.jpg","2026 도시설계학회 춘계학술대회 단체사진"],
+      ["udi-2026-commemorative.jpg","2026 도시설계학회 춘계학술대회 기념사진"],
+    ] },
+    "kst-2026-spring": { photos: [
+      ["kst-2026-spring-group.jpg","2026 교통학회 춘계학술대회 현장 사진"],
+      ["kst-2026-spring-talk-kim.jpg","2026 교통학회 춘계학술대회 발표 사진"],
+      ["kst-2026-spring-talk-lee.jpg","2026 교통학회 춘계학술대회 발표 사진"],
+    ] },
+    "mda-2026": { name: "2026 The 1st MDA Workshop: Exchange Workshop With Hanyang Univ & Tsukuba Univ", photos: [
+      ["mda-2026.jpg","한양대–쓰쿠바대 워크숍 단체사진"],
+      ["mda-2026-group-2.jpg","한양대–쓰쿠바대 워크숍 단체사진 2"],
+    ] },
+    "auri-2025": { name: "2025 AURI 주거정책 포럼", photos: [
+      ["auri-2025.jpg","2025 AURI 주거정책 포럼 현장 사진"],
+    ] },
+    "kpa-2025-fall": { photos: [
+      ["kpa-2025-fall-group.jpg","2025 국토학회 추계학술대회 단체사진"],
+    ] },
+    "kst-2025-fall": { photos: [
+      ["kst-2025-fall-group.jpg","2025 교통학회 추계학술대회 단체사진"],
+      ["kst-2025-fall-talk.jpg","2025 교통학회 추계학술대회 발표 사진"],
+    ] },
+    "kst-2026-fall": { photos: [
+
+    ] },
+  };
   for (const e of EVENTS) {
+    const album = PHOTO_ALBUMS[e.id];
+    if (album) { e.gallery = album.photos; e.albumName = album.name; }
     e.talks = TALKS.filter(t => t.v[0] === e.name);
     e.awards = e.talks.filter(t => t.w);
     if (e.awards.length) e.tags = [...e.tags, '수상'];

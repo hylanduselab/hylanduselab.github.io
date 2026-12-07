@@ -87,20 +87,20 @@
     body += sec('발표 및 수상', `<p>${esc(article.participation)}</p><ul class="recs">${article.prizes.map(([name, title]) =>
         `<li><strong>${esc(name)}</strong> <span class="award">우수논문상</span><span class="meta">${esc(title)}</span></li>`).join('')}</ul>`);
   } else {
-      body += sec('개요', `<p class="rich">${summary}</p>${e.theme ? '<ul class="event-overview"><li><strong>주제</strong> '+esc(e.theme)+'</li><li><strong>발표</strong> '+authors(e.presenters)+'</li></ul>' : '<p class="none" style="margin-top:10px">행사 후기 준비 중</p>'}`);
-  if (e.talks.length) body += sec('발표 연구', `<ul class="recs">${[...e.awards, ...e.talks.filter(t => !t.w)].map(talk).join('')}</ul>`);
-  if (e.paper !== undefined) { const p = PAPERS[e.paper];
-    body += sec('논문', `<ul class="recs"><li>${esc(p.t)}<span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li></ul>`); }
-  if (e.people) body += sec('참가자', `<div class="people-list">${e.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
-  body += sec('사진', e.gallery
+    body += sec('개요', `<p class="rich">${summary}</p>${e.theme ? '<ul class="event-overview"><li><strong>주제</strong> '+esc(e.theme)+'</li><li><strong>발표</strong> '+authors(e.presenters)+'</li></ul>' : '<p class="none" style="margin-top:10px">행사 후기 준비 중</p>'}`);
+    if (e.talks.length) body += sec('발표 연구', `<ul class="recs">${[...e.awards, ...e.talks.filter(t => !t.w)].map(talk).join('')}</ul>`);
+    if (e.paper !== undefined) { const p = PAPERS[e.paper];
+      body += sec('논문', `<ul class="recs"><li>${esc(p.t)}<span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li></ul>`); }
+    if (e.people) body += sec('참가자', `<div class="people-list">${e.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
+  }
+  body += sec('사진', e.gallery?.length
     ? '<div class="album-photos">' + e.gallery.map(([file, alt]) => {
         const url = 'assets/gallery/' + encodeURIComponent(file);
         return '<a href="' + url + '"><img loading="lazy" src="' + url + '" alt="' + esc(alt) + '"></a>';
       }).join('') + '</div>'
-    : e.photos
+    : e.gallery ? `<p class="none">등록된 행사 사진이 없습니다.</p>` : e.photos
     ? `<div class="gal">${Array.from({ length: e.photos }, (_, k) => `<div>사진 ${k + 1}</div>`).join('')}</div><p class="src-note">기존 홈페이지 사진 ${e.photos}장을 웹용으로 줄여 옮길 예정입니다.</p>`
     : `<p class="none">사진 없음</p>`);
-  }
 
   document.getElementById('main').innerHTML = `
   <section class="page-head">
