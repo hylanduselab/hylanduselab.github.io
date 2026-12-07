@@ -214,7 +214,7 @@ window.LAB = (() => {
     { t: 'Scenario analysis of elementary school reorganization based on declining school-age population', a: ['홍성경', '엄선용'], v: APSA26 },
     { t: 'Measuring multi-activity potential accessibility with GPS data: An analysis of Tokyo’s pedestrian behavior', a: ['김승훈', '엄선용'], v: APSA26 },
     { t: 'Supply and spatial distribution mechanisms of basic living infrastructure', a: ['이채원', '김민재', '엄선용'], v: APSA26 },
-    { t: 'Explaining urban destination flows with context-conditioned distance decay and walkable-bundle attractiveness', a: ['강민지', '최준영', '정진오', '엄선용'], v: APSA26 },
+    { t: 'Explaining urban destination flows with context-conditioned distance decay and walkable-bundle attractiveness', a: ['강민지', '최준영', '정진오', '엄선용'], v: APSA26, w: '수상' },
     { t: '성장과 축소를 넘어서: 거주면적·인구·밀도 기반 도시공간구조의 전이패턴 분석', a: ['신준규', '김민재', '장하늘', '엄선용', '이명훈'], v: URS_S26, w: '장려상' },
     { t: '물리적 환경은 어떻게 상권의 경제활력으로 이어지는가?: 상업구조의 매개효과와 주중·주말 차이를 중심으로', a: ['김민재', '신준규', '엄선용', '이명훈'], v: KPA_S26 },
     { t: '상권 유형에 따른 경제적 활력 형성 경로의 구조적 차이 분석: 서울특별시 상권을 중심으로', a: ['김민재', '신준규', '엄선용', '이명훈'], v: UDI_S26 },
@@ -238,9 +238,9 @@ window.LAB = (() => {
   const EVENTS = [
     { id: 'kpa-2026-fall', tags: ['학회', '수상'], name: '2026 대한국토·도시계획학회 추계학술대회',
       title: '2026 Fall Joint Conference of KPA, October 30–31, 2026', from: '2026-10-30', to: '2026-10-31', place: '부산대학교 부산캠퍼스',
-      people: ['김승훈', '홍성경', '지혜원', '박사랑', '육준수', '윤종혁'] },
-    { id: 'udi-2026-fall',   tags: ['학회'], name: '2026 한국도시설계학회 추계학술대회', from: '2026-10-16', to: '2026-10-17', chk: '장소 확인' },
-    { id: 'kst-2026-fall',   tags: ['학회'], name: '2026 대한교통학회 추계학술대회', from: '2026-09-18', chk: '발표일·장소 확인 (수상일 기준)' },
+      people: ['엄선용', '김승훈', '홍성경', '지혜원', '박사랑', '육준수', '윤종혁'] },
+    { id: 'udi-2026-fall', tags: ['학회'], name: '2026 한국도시설계학회 추계학술대회', from: '2026-10-16', to: '2026-10-17', place: '수원컨벤션센터 컨벤션홀 3', theme: '혁신생태계와 도시', presenters: ['오은총', '지혜원'] },
+    { id: 'kst-2026-fall', tags: ['학회'], name: '2026 대한교통학회 추계학술대회', from: '2026-09-17', to: '2026-09-19', place: '강릉컨벤션센터', theme: 'AX와 Physical AI 시대의 교통모빌리티', presenters: ['지혜원', '오은총'] },
     { id: 'apsa-2026', tags: ['학회'], name: 'International Conference Asian-Pacific Planning Societies 2026',
       from: '2026-08-19', to: '2026-08-22', place: 'Universitas Tarumanagara (인도네시아 자카르타)',
       theme: '차세대 도시: 전 세계적으로 연결된 지속 가능한 도시의 미래 (Next-Gen Cities: Planning Globally Connected and Sustainable Urban Futures)',
@@ -303,7 +303,7 @@ window.LAB = (() => {
       ["kst-2025-fall-talk.jpg","2025 교통학회 추계학술대회 발표 사진"],
     ] },
     "kst-2026-fall": { photos: [
-
+      ["kst-2026-fall-group.jpg","2026 대한교통학회 추계학술대회 단체사진"],
     ] },
   };
   for (const e of EVENTS) {

@@ -759,5 +759,28 @@ img.fac-photo { display: block; width: 100%; height: auto; object-fit: cover; pa
 .photo-year > summary small { font-weight:500; color:var(--muted); font-size:14px; }
 .photo-album .album-cover, .photo-album .album-photos img, .sec .album-photos img { width:100%; aspect-ratio:1; object-fit:contain; background:#f3f6fa; }
 .album-empty { display:grid; place-items:center; color:var(--muted); border-radius:8px; }
+
+/* Integrated News / Photo draft */
+.article-title { font-size:clamp(26px,2.6vw,36px); max-width:34em; overflow-wrap:anywhere; }
+.news-editor-entry { text-align:right; margin:0 0 12px; font-size:13px; color:var(--muted); }
+.news-editor-entry a:hover { color:var(--teal); text-decoration:underline; }
+.event-ko-title { margin-top:14px; font-size:16px; }
+.article-body { padding-bottom:36px; }
+.article-body .rich p { line-height:1.85; }
+.article-body .rich p + p { margin-top:1em; }
+.article-figure { margin:24px 0; max-width:920px; }
+.article-figure img { display:block; max-width:100%; width:auto; max-height:850px; object-fit:contain; margin:auto; border:1px solid var(--line); background:#fff; }
+.article-figure figcaption { color:var(--muted); font-size:13px; line-height:1.6; margin-top:10px; }
+.first-page { max-width:650px; }
+.first-page summary, .album-detail summary { cursor:pointer; color:var(--teal); font-weight:600; padding:8px 0; }
+.first-page .article-figure img { max-height:700px; }
+.event-presenters strong { margin-right:10px; }
+.source-links { padding-left:20px; line-height:1.9; }
+.photo-album .album-cover { aspect-ratio:1 / 1; height:auto; object-fit:contain; border:1px solid #e8edf2; }
+.album-date { margin:4px 0; color:var(--muted); font-size:14px; }
+.photo-album > .more-link { display:inline-block; margin-top:8px; }
+.article-body .album-photos { max-width:1000px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.article-body .album-photos img { width:100%; aspect-ratio:4 / 3; object-fit:contain; background:#f3f6fa; }
+@media(max-width:620px) { .article-body .album-photos { grid-template-columns:1fr; } }
 .album-date { margin:2px 0 8px; color:var(--muted); font-size:14px; }
 .photo-album .album-detail summary { display:list-item; list-style:revert; font-weight:600; }

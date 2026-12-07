@@ -41,86 +41,8 @@
 </footer>
 
 <script src="assets/lab-data.js"></script>
-<script src="assets/news-board.js"></script>
-<script>
-(() => {
-  const { EVENTS, PAPERS, fmtDate, personLink, esc } = window.LAB;
-  const params = new URLSearchParams(location.search);
-  if (params.has('post')) {
-    window.renderNewsPost(params.get('post'));
-    return;
-  }
-  const id = params.get('id');
-  const i = Math.max(0, EVENTS.findIndex(e => e.id === id));
-  const e = EVENTS[i];
-  document.title = `${e.title} — LAND USE LAB`;
+<script src="assets/content-store.js"></script>
+<script src="assets/news-render.js"></script>
 
-  const tag = t => `<span class="ntag t-${t}">${t}</span>`;
-  const sec = (title, inner) => `<section class="sec"><h2>${title}</h2><div>${inner}</div></section>`;
-  const authors = a => a.map(n => personLink(n)).join(', ');
-  const chk = e.chk ? `<span class="chk">${e.chk}</span>` : '';
-
-  // factual one-line summary generated from the records; a written report (후기) is added per event later
-  let summary = '';
-  if (e.talks.length) {
-    summary = `연구실 구성원이 ${e.name}에서 연구 ${e.talks.length}편을 발표했습니다.`;
-    if (e.awards.length) summary += e.awards.length === e.talks.length && e.talks.length === 1
-      ? ` 이 연구는 ${e.awards[0].w}을 받았습니다.` : ` 그중 ${e.awards.length}편이 수상했습니다.`;
-  } else if (e.paper !== undefined) {
-    summary = `연구실의 연구가 <i>Applied Geography</i>에 게재되었습니다.`;
-  } else if (e.people) {
-    summary = `연구실 구성원 ${e.people.length}명이 ${e.kind}에 참가했습니다.`;
-  } else {
-    summary = `연구실 구성원이 ${e.kind === '외부 활동' ? '행사' : e.kind}에 참석했습니다.`;
-  }
-
-  const talk = t => `<li>${esc(t.t)}${t.award ? `<a class="award" href="award.html?id=${t.award.id}">${t.w}</a>` : ''}<span class="meta">${authors(t.a)}</span></li>`;
-  const prev = EVENTS[i + 1], next = EVENTS[i - 1];   // list is newest first
-
-  let body = '';
-  // the news article doubles as the overview; the generated sentence is the fallback
-  const rel = window.LAB.newsFor({ event: e.id });
-  if (rel.length) summary = rel[0].html.replace(/ \(<a href="news-item\.html[^)]*\)\.$/, '.');
-  const article = rel.find(n => n.prizes);
-  if (article) {
-    body += sec('개요', `<p class="rich">${esc(article.html)}</p><p class="src-note"><a class="ul" href="${esc(article.source)}" target="_blank" rel="noopener noreferrer">학회 공식 행사 후기 ↗</a></p>`);
-    body += sec('발표 및 수상', `<p>${esc(article.participation)}</p><ul class="recs">${article.prizes.map(([name, title]) =>
-        `<li><strong>${esc(name)}</strong> <span class="award">우수논문상</span><span class="meta">${esc(title)}</span></li>`).join('')}</ul>`);
-  } else {
-    body += sec('개요', `<p class="rich">${summary}</p>${e.theme ? '<ul class="event-overview"><li><strong>주제</strong> '+esc(e.theme)+'</li><li><strong>발표</strong> '+authors(e.presenters)+'</li></ul>' : '<p class="none" style="margin-top:10px">행사 후기 준비 중</p>'}`);
-    if (e.talks.length) body += sec('발표 연구', `<ul class="recs">${[...e.awards, ...e.talks.filter(t => !t.w)].map(talk).join('')}</ul>`);
-    if (e.paper !== undefined) { const p = PAPERS[e.paper];
-      body += sec('논문', `<ul class="recs"><li>${esc(p.t)}<span class="meta">${p.cite} <a href="https://doi.org/${p.doi}" rel="noopener">doi:${p.doi}</a></span></li></ul>`); }
-    if (e.people) body += sec('참가자', `<div class="people-list">${e.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
-  }
-  body += sec('사진', e.gallery?.length
-    ? '<div class="album-photos">' + e.gallery.map(([file, alt]) => {
-        const url = 'assets/gallery/' + encodeURIComponent(file);
-        return '<a href="' + url + '"><img loading="lazy" src="' + url + '" alt="' + esc(alt) + '"></a>';
-      }).join('') + '</div>'
-    : e.gallery ? `<p class="none">등록된 행사 사진이 없습니다.</p>` : e.photos
-    ? `<div class="gal">${Array.from({ length: e.photos }, (_, k) => `<div>사진 ${k + 1}</div>`).join('')}</div><p class="src-note">기존 홈페이지 사진 ${e.photos}장을 웹용으로 줄여 옮길 예정입니다.</p>`
-    : `<p class="none">사진 없음</p>`);
-
-  document.getElementById('main').innerHTML = `
-  <section class="page-head">
-    <div class="wrap">
-      <p class="crumb"><a href="news.html">News</a></p>
-      <div>${e.tags.map(tag).join('')}</div>
-      <h1 class="page-title" style="font-size:clamp(26px,2.6vw,34px);max-width:30em">${esc(e.title)}</h1>
-      <p class="rep-meta"><span>일자<b>${fmtDate(e.from, e.to)}</b></span>${e.place ? `<span>장소<b>${esc(e.place)}</b></span>` : ''}${e.kind ? `<span>구분<b>${e.kind}</b></span>` : ''}${chk}</p>
-      ${e.name && e.name !== e.title && !e.talks.length ? `<p class="page-lead" style="margin-top:14px">${esc(e.name)}</p>` : ''}
-    </div>
-  </section>
-  <div class="wrap">
-    ${body}
-    <nav class="pn" aria-label="다른 소식">
-      ${prev ? `<a href="news-item.html?id=${prev.id}"><small>← 이전 소식</small>${esc(prev.title)}</a>` : '<span></span>'}
-      <a class="mid" href="news.html">전체 소식</a>
-      ${next ? `<a class="nx" href="news-item.html?id=${next.id}"><small>다음 소식 →</small>${esc(next.title)}</a>` : '<span></span>'}
-    </nav>
-  </div>`;
-})();
-</script>
 </body>
 </html>

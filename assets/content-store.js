@@ -1,0 +1,190 @@
+/* A shared, local-only content layer for the integrated website draft. */
+(() => {
+  'use strict';
+  const L = window.LAB;
+  const { NEWS, EVENTS } = L;
+  const titles = {
+    'kpa-2026-fall': '2026 Fall Joint Conference of KPA, October 30–31, 2026',
+    'udi-2026-fall': '2026 Fall Conference of UDIK, October 16–17, 2026',
+    'kst-2026-fall': '2026 Fall Conference of KST, September 17–19, 2026',
+    'apsa-2026': 'ICAPPS 2026, August 19–22, 2026',
+    'urs-2026-spring': '2026 Spring Conference on Urban Regeneration, May 8, 2026',
+    'kpa-2026-spring': '2026 Spring Conference of KPA, April 24, 2026',
+    'udi-2026-spring': '2026 Spring Conference of UDIK, April 18, 2026',
+    'kst-2026-spring': '2026 Spring Conference of KST, March 12–14, 2026',
+    'mda-2026': 'The First MDA Workshop: Hanyang–Tsukuba Research Exchange, 2026',
+    'auri-2025': '2025 AURI Housing Policy Forum, November 26, 2025',
+    'udi-2025-fall': '2025 Fall Conference of UDIK, November 8, 2025',
+    'kpa-2025-fall': '2025 Fall Conference of KPA, October 31–November 1, 2025',
+    'kst-2025-fall': '2025 Fall Conference of KST, September 25–27, 2025',
+    'ure-2025-spring': '2025 Spring Conference on Urban Real Estate, May 24, 2025',
+  };
+  for (const e of EVENTS) { e.title = titles[e.id] || e.title; e.tags = [...new Set(e.tags)]; }
+  const byId = id => NEWS.find(n => n.id === id);
+  const eventPosts = {
+    'n-2026-kpa-fall': 'kpa-2026-fall', 'n-2026-10-17': 'udi-2026-fall',
+    'n-2026-09-18': 'kst-2026-fall', 'n-2026-08-19': 'apsa-2026',
+    'n-2026-04-24': 'kpa-2026-spring', 'n-2026-04-18': 'udi-2026-spring',
+    'n-2026-03-13': 'kst-2026-spring', 'n-2026-02-04': 'mda-2026',
+    'n-2025-11-26': 'auri-2025', 'n-2025-11-08': 'udi-2025-fall',
+    'n-2025-11-01': 'kpa-2025-fall', 'n-2025-09-26': 'kst-2025-fall',
+    'n-2025-05-24': 'ure-2025-spring',
+  };
+  for (const [id, event] of Object.entries(eventPosts)) {
+    const n = byId(id); if (!n) continue;
+    n.event = event; n.title = titles[event]; n.href = 'news-item.html?id=' + event;
+  }
+  const kst = byId('n-2026-09-18');
+  Object.assign(kst, {
+    id: 'n-2026-kst-fall', date: '2026-09-19',
+    summary: '지혜원·오은총 학생이 대한교통학회 추계학술대회에서 연구를 발표했습니다. 지혜원 학생의 부산 도시철도 역세권 보행 도달거리 연구가 우수논문상을 받았습니다.',
+    html: '2026년 9월 17일부터 19일까지 강릉컨벤션센터에서 열린 대한교통학회 추계학술대회에 참가했습니다. 이번 대회는 ‘AX와 Physical AI 시대의 교통모빌리티’를 주제로 열렸습니다.',
+    participation: '토지이용연구실에서는 지혜원·오은총 학생이 연구를 발표했습니다. 지혜원 학생이 제1저자로 참여한 「통신 이동데이터를 활용한 도시철도 역세권 보행 도달거리 분석: 부산 도시철도역을 대상으로」가 우수논문상을 받았습니다. 공동저자는 이유리·최준영·엄선용입니다.',
+    sources: [{ label: '대한교통학회 공식 행사 안내', href: 'https://kst.or.kr/shop/item.php?it_id=1775199013' }],
+  });
+  const udi = byId('n-2026-10-17');
+  Object.assign(udi, {
+    id: 'n-2026-udik-fall', date: '2026-10-17',
+    summary: '한국도시설계학회 추계학술대회에서 오은총·지혜원 학생이 참여한 부산시 역세권 보행 공간 연구가 우수논문상을 받았습니다.',
+    html: '2026년 10월 16일부터 17일까지 수원컨벤션센터 컨벤션홀 3에서 ‘혁신생태계와 도시’를 주제로 열린 한국도시설계학회 추계학술대회에 참가했습니다. 이번 대회에서는 약 80편의 연구가 발표됐으며 약 150명이 참석했습니다.',
+    participation: '오은총·지혜원·이유리·최준영·엄선용이 함께 연구한 「부산시 역세권 보행 공간의 다차원적 구조 특성과 유형별 진단」이 우수논문상을 받았습니다. 역세권 보행 공간의 구조적 특성을 여러 차원에서 살피고 유형별로 진단한 연구입니다.',
+    history: '한국도시설계학회는 2000년 3월 창립되어 도시설계 분야의 학술 연구와 실무 교류를 이어 온 학회입니다. 학술대회와 학술지 발간 등을 통해 도시 공간의 계획과 설계에 관한 논의를 나누고 있습니다.',
+    sources: [{ label: '한국도시설계학회 공식 행사 안내', href: 'https://www.udik.or.kr/board/?_0000_method=view&ncode=a0002&num=1382' }, { label: '한국도시설계학회 연혁', href: 'https://udik.or.kr/pages_introduce/history.vm' }],
+  });
+  const kpa = byId('n-2026-kpa-fall');
+  kpa.summary = '엄선용 교수와 토지이용연구실 학생 6명이 대한국토·도시계획학회 추계학술대회에 참석했습니다. 홍성경·박사랑 학생이 우수논문상을 수상했습니다.';
+  kpa.participation = '토지이용연구실에서는 엄선용 교수와 김승훈, 홍성경, 지혜원, 박사랑, 육준수, 윤종혁 학생이 참석했으며, 학생 6명이 연구를 발표했습니다. 이 가운데 홍성경 학생과 박사랑 학생이 우수논문상을 수상했습니다.';
+  kpa.history = '대한국토·도시계획학회는 1959년에 설립되었으며 약 8,000명의 회원이 활동하는 국토·도시계획 분야의 학회입니다.';
+  kpa.sources = [{ label: '대한국토·도시계획학회 공식 행사 후기', href: kpa.source }, { label: '대한국토·도시계획학회 소개', href: 'https://www.kpa1959.or.kr/?menuno=263' }];
+  delete kpa.source;
+  const icapps = byId('n-2026-08-19');
+  icapps.tags = ['학회', '수상'];
+  icapps.summary = '자카르타에서 열린 ICAPPS 2026에서 연구 4편을 발표했으며, 도시 목적지 통행량을 설명하는 연구가 수상했습니다.';
+  icapps.participation = '홍성경·김승훈·이채원·강민지 학생이 각 연구의 제1저자로 발표했습니다. 강민지·최준영·정진오·엄선용의 「Explaining urban destination flows with context-conditioned distance decay and walkable-bundle attractiveness」가 수상했습니다.';
+  const jtg = byId('n-2026-jtg');
+  Object.assign(jtg, {
+    title: 'Diagnosing public transport disadvantage in multi-activity accessibility: Opportunity-side and service-side signals',
+    summary: '강민지·엄선용의 Journal of Transport Geography 논문은 전국 229개 시군구 가운데 114개(49.8%)에서 기회 측·서비스 측의 세 취약 신호가 모두 나타남을 확인했습니다.',
+    html: '강민지 학생과 엄선용 교수의 논문 「Diagnosing public transport disadvantage in multi-activity accessibility: Opportunity-side and service-side signals」가 Journal of Transport Geography에 게재되었습니다. 이 연구는 생활 필수 서비스를 여러 활동과 연결해 이용할 수 있는 대중교통 접근성을 살피고, 접근성 취약이 목적지 기회의 구조와 대중교통 서비스 중 어느 쪽과 관련되는지 진단했습니다.',
+    paragraphs: [
+      '전국 인구가중 평균을 기준으로 229개 시군구를 비교한 결과, 114개 시군구(49.8%)에서 차량 기준 시설 도달성 취약, 동반입지 기반 활동 묶음 기회 취약, 추가 대중교통 측 불이익이라는 세 신호가 모두 나타났습니다. 49.8%는 분석 대상 시군구 수에서 차지하는 비율입니다.',
+      '연구는 목적지의 공급과 공간적 분포에서 나타나는 기회 측 신호와 대중교통 서비스 측 신호를 함께 살펴 지역별 취약 유형을 구분합니다. 접근성 수준만으로 지역을 나열하는 데서 나아가, 각 지역에서 어떤 요인을 우선 살펴볼지 판단할 수 있는 진단 틀을 제시합니다.',
+      '논문은 2026년 9월 17일 온라인 공개되었으며 2026년 12월호(제137권, 논문번호 104848)에 수록되었습니다.',
+    ],
+    figures: [
+      { file: 'jtg-2026-framework.jpg', caption: 'Fig. 2. 연구의 분석 체계. 출처: Kang & Eom (2026), Journal of Transport Geography.' },
+      { file: 'jtg-2026-classification.jpg', caption: 'Fig. 6. 전국 시군구의 진단 유형 지도와 분류. 출처: Kang & Eom (2026).' },
+      { file: 'jtg-2026-signals.jpg', caption: 'Fig. 7. 진단 신호 조합별 비율. 출처: Kang & Eom (2026).' },
+    ],
+    firstPage: { file: 'jtg-2026-figure.png', caption: '논문 첫 페이지. 출처: Kang & Eom (2026), Journal of Transport Geography, 137, 104848. DOI: 10.1016/j.jtrangeo.2026.104848.' },
+    sources: [{ label: '논문 원문 · DOI: 10.1016/j.jtrangeo.2026.104848', href: 'https://doi.org/10.1016/j.jtrangeo.2026.104848' }],
+  });
+  const ag = byId('n-2026-ag');
+  Object.assign(ag, {
+    title: 'Multi-activity accessibility by public transit: Regional disparities in daily access to essential services',
+    summary: '강민지·엄선용의 Applied Geography 논문은 대중교통으로 도달 가능한 거점에서 여러 생활 필수 시설 유형에 함께 접근할 수 있는 기회를 측정하고, 전국 시군구의 지역 격차를 분석했습니다.',
+    html: '강민지 학생과 엄선용 교수의 논문 「Multi-activity accessibility by public transit: Regional disparities in daily access to essential services」가 Applied Geography에 게재되었습니다. 이 연구는 개별 시설에 닿을 수 있는지와 여러 유형의 시설에 함께 접근할 수 있는지를 구분해, 대중교통을 통한 생활 필수 서비스 접근성의 지역 간 격차를 살폈습니다.',
+    paragraphs: [
+      '연구는 정해진 통행시간 안에 각 시설 유형에 도달할 수 있는 인구 비율을 먼저 살핀 뒤, 대중교통으로 도달 가능한 격자를 거점으로 삼아 같은 격자 안에 함께 위치한 서로 다른 생활 필수 시설 유형의 구성을 측정했습니다. 다활동 접근성은 도달 가능한 거점에서 여러 활동을 결합할 수 있는 기회를 나타냅니다.',
+      '분석 결과, 의원과 식료품점은 다른 생활 필수 시설과 함께 밀집하는 경향을 보인 반면, 공원·노인시설·공공서비스시설의 공동 입지는 상대적으로 덜 일관되게 나타났습니다. 전국 시군구의 종합 및 시설 유형별 접근성 분포와 공간 군집에서는 중심부와 주변부 사이의 접근성 격차가 확인되었습니다.',
+      '논문은 2026년 4월 4일 온라인으로 공개되었으며 2026년 6월호(제191권, 논문번호 104004)에 수록되었습니다.',
+    ],
+    figures: [
+      { file: 'ag-2026-framework.jpg', caption: 'Fig. 2. 대중교통으로 도달 가능한 거점과 거점별 다활동 접근성 산정 예시. 출처: Kang & Eom (2026), Applied Geography.' },
+      { file: 'ag-2026-distribution.jpg', caption: 'Fig. 5. 전국 시군구의 종합 및 시설 유형별 다활동 접근성. 출처: Kang & Eom (2026), Applied Geography.' },
+      { file: 'ag-2026-clusters.jpg', caption: 'Fig. 6. 시설 도달 가능 인구 비율과 다활동 접근성의 공간 군집. 출처: Kang & Eom (2026), Applied Geography.' },
+    ],
+    firstPage: { file: 'ag-2026-first-page.png', caption: '논문 첫 페이지. 출처: Kang & Eom (2026), Applied Geography, 191, 104004. DOI: 10.1016/j.apgeog.2026.104004.' },
+    sources: [{ label: '논문 원문 · DOI: 10.1016/j.apgeog.2026.104004', href: 'https://doi.org/10.1016/j.apgeog.2026.104004' }],
+  });
+  kst.history = '대한교통학회는 1982년 11월 창립되었으며 약 5,000명의 개인회원과 150여 개 단체회원이 활동하고 있습니다.';
+  kst.sources.push({ label: '대한교통학회 소개', href: 'https://kst.or.kr/bbs/page.php?hid=greeting' });
+  // A single event article replaces each date-only award teaser; historical URLs remain supported.
+  const aliases = {
+    'n-2026-09-18': { event: 'kst-2026-fall' },
+    'n-2026-10-17': { event: 'udi-2026-fall' },
+    'n-2026-05-08': { href: byId('n-2026-05-08').href },
+    'udik-2026-fall': { event: 'udi-2026-fall' },
+    'icapps-2026': { event: 'apsa-2026' },
+  };
+  NEWS.splice(NEWS.findIndex(n => n.id === 'n-2026-05-08'), 1);
+  NEWS.sort((a,b) => b.date.localeCompare(a.date));
+  L.newsLink = n => n.event ? 'news-item.html?id=' + encodeURIComponent(n.event) : 'news-item.html?post=' + encodeURIComponent(n.id);
+  L.resolveNews = id => {
+    const alias = aliases[id];
+    if (alias?.href) return { redirect: alias.href };
+    const event = alias?.event || id;
+    const post = NEWS.find(n => n.id === id || n.event === event);
+    return post ? { post, event: EVENTS.find(e => e.id === post.event) } : { event: EVENTS.find(e => e.id === event) };
+  };
+  L.photoURL = file => /^(data:image\/(?:jpeg|png|webp|gif);base64,)/i.test(file) ? file : 'assets/gallery/' + encodeURIComponent(file);
+
+  const KEY = 'land-use-lab-content-draft-v1';
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const eventKeys = ['title','albumName','from','to','place','theme','presenters','gallery'];
+  const postKeys = ['title','summary','html','date','tags','participation','paragraphs','history','figures','firstPage'];
+  const basePosts = clone(NEWS);
+  const originalEvents = [...EVENTS];
+  const baseEvents = Object.fromEntries(EVENTS.map(e => [e.id, Object.fromEntries(eventKeys.filter(k => e[k] !== undefined).map(k => [k, clone(e[k])]))]));
+  let allPosts = clone(basePosts);
+  let memoryDraft = { version: 1, posts: {}, events: {} };
+  let storageAvailable = true;
+  function read() {
+    try {
+      const value = JSON.parse(localStorage.getItem(KEY) || 'null');
+      return value?.version === 1 && value.posts && value.events ? value : { version: 1, posts: {}, events: {} };
+    } catch { storageAvailable = false; return memoryDraft; }
+  }
+  function apply(draft) {
+    memoryDraft = clone(draft);
+    allPosts = clone([...basePosts, ...(draft.newPosts || [])]);
+    for (const post of allPosts) {
+      for (const key of postKeys) {
+        if (draft.posts[post.id] && key in draft.posts[post.id]) post[key] = clone(draft.posts[post.id][key]);
+      }
+    }
+    NEWS.splice(0, NEWS.length, ...allPosts.filter(n => !(draft.hidden || []).includes(n.id)));
+    const hiddenEvents = allPosts.filter(n => (draft.hidden || []).includes(n.id)).map(n => n.event).filter(Boolean);
+    EVENTS.splice(0, EVENTS.length, ...[...originalEvents, ...clone(draft.newEvents || [])].filter(e => !hiddenEvents.includes(e.id)));
+    for (const event of EVENTS) {
+      const base = baseEvents[event.id] || (draft.newEvents || []).find(e => e.id === event.id) || {};
+      for (const key of eventKeys) {
+        if (key in base) event[key] = clone(base[key]); else delete event[key];
+        if (draft.events[event.id] && key in draft.events[event.id]) event[key] = clone(draft.events[event.id][key]);
+      }
+      const post = NEWS.find(n => n.event === event.id);
+      if (post) event.title = post.title;
+    }
+    NEWS.sort((a,b) => b.date.localeCompare(a.date));
+    window.dispatchEvent(new CustomEvent('lab-content-changed'));
+  }
+  L.CONTENT = {
+    key: KEY, read: () => clone(memoryDraft), apply,
+    records: () => clone(allPosts),
+    eventRecord: id => {
+      const base = baseEvents[id] || (memoryDraft.newEvents || []).find(e => e.id === id);
+      if (!base) return null;
+      return { id, ...clone(base), ...clone(memoryDraft.events[id] || {}) };
+    },
+    save(draft) {
+      let saved = true;
+      try { localStorage.setItem(KEY, JSON.stringify(draft)); storageAvailable = true; }
+      catch { saved = false; storageAvailable = false; }
+      apply(draft);
+      return saved;
+    },
+    reset() {
+      try { localStorage.removeItem(KEY); } catch { /* In-memory fallback remains usable. */ }
+      apply({ version: 1, posts: {}, events: {} });
+    },
+    get storageAvailable() { return storageAvailable; },
+    basePosts: clone(basePosts), baseEvents: clone(baseEvents),
+  };
+  apply(read());
+  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) apply(read()); });
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'lab-preview') return;
+    const draft = e.data.draft;
+    if (draft?.version === 1 && draft.posts && draft.events) apply(draft);
+  });
+})();

@@ -87,18 +87,8 @@
 </footer>
 
 <script src="assets/lab-data.js"></script>
-<script>
-// Show the latest four entries from the shared News data.
-(() => {
-  const { NEWS, fmtDate, newsTitle, firstSentence, esc } = window.LAB;
-  document.getElementById('newslist').innerHTML = NEWS.slice(0, 4).map(n => `<li>
-    <a href="news-item.html?post=${encodeURIComponent(n.id)}">
-      <div><h3>${esc(newsTitle(n))}</h3><p>${esc(n.summary || firstSentence(n.html))}</p></div>
-      <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>
-    </a>
-  </li>`).join('');
-})();
-</script>
+<script src="assets/content-store.js"></script>
+<script src="assets/home-news.js"></script>
 <script>
 (() => {
   // ---------- palette & helpers ----------
