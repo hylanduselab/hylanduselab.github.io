@@ -376,6 +376,15 @@ nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 .contact dd { margin: 0; }
 .contact a, .src-note a.ul { border-bottom: 1px solid #94B9DD; }
 .contact a:hover { color: #0E4A84; }
+.contact-section { border-bottom: 0; padding-bottom: 56px; row-gap: 24px; }
+.contact-copy p { max-width: 58em; }
+.contact-copy p + p { margin-top: 15px; }
+.contact-copy h3 { margin: 18px 0 0; font-size: 16px; }
+.contact-map { grid-column: 1 / -1; min-width: 0; }
+.contact-map-address { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+.contact-map-address strong { color: var(--ink); font-size: 16px; }
+.contact-map-address .more-link { margin-top: 0; }
+.contact-map iframe { display: block; width: 100%; height: clamp(300px, 44vw, 460px); border: 1px solid var(--line); border-radius: 6px; }
 .h2-sub { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-transform: none; }
 .cv-pub li { grid-template-columns: 60px 1fr; padding: 9px 0; }
 .cv-pub small { margin-top: 3px; line-height: 1.6; }
