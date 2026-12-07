@@ -49,8 +49,17 @@
 
   <div class="wrap">
     <section class="sec">
+      <h2>소개</h2>
+      <p>한양대학교 엄선용 교수는 “Diagnosing Cities from Data, Inventing a Better Future”라는 슬로건 아래, 도시를 복잡하고 거대한 시스템으로서 데이터를 통해 이해하고, 지속가능하며 행복한 도시를 만들기 위한 정책 결정에 필요한 정량적 증거와 실질적 해결책을 제시하는 것을 목표로 합니다. 이를 위해 도시수리모델, 도시리스크개론, 도시 및 부동산 정보 분석 등 공간계획을 위한 이론과 방법론에 대한 깊은 이해를 바탕으로 학문적 지도를 제공하고 있습니다.</p>
+    </section>
+
+    <section class="sec">
       <h2>학위</h2>
-      <p>쓰쿠바대학 리스크공학 박사(공학) · 2018</p>
+      <ul class="cv">
+        <li><time datetime="2018">2018</time><span>일본 츠쿠바대학교 시스템정보공학연구과 리스크공학박사</span></li>
+        <li><time datetime="2012">2012</time><span>한양대학교 대학원 도시공학과 공학석사</span></li>
+        <li><time datetime="2010">2010</time><span>한양대학교 도시공학과 공학사[졸업우수]</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -66,10 +75,34 @@
       </ul>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="research-areas">
       <h2>연구 분야</h2>
-      <div class="tags">
-        <span>도시 분석</span><span>공간정보과학</span><span>토지이용계획</span><span>도시 재해</span><span>시설입지 문제</span><span>빅데이터 분석</span>
+      <div class="profile-section-content">
+        <div class="tags">
+          <span>도시 분석</span><span>공간정보과학</span><span>토지이용계획</span><span>도시 재해</span><span>시설입지 문제</span><span>빅데이터 분석</span>
+        </div>
+        <figure class="profile-research-figure">
+          <a href="assets/eom-research-areas.png" aria-label="연구 분야 도식 크게 보기">
+            <img src="assets/eom-research-areas.png" width="1400" height="630" loading="lazy"
+               alt="순환형 연구 분야 도식. 01 토지이용·도시공간구조: 혼합 토지이용, 용도 배치, 도시 밀도와 공간구조. 02 접근성·인간 이동성: 대중교통 접근성, 보행환경, 이동데이터 기반 통행 분석. 03 도시계획 최적화·AI: 생활시설 입지, 시설 배치 최적화, AI를 활용한 계획 대안 분석. 04 도시 리스크: 침수 위험, 재난 대피계획, 대피시설과 경로 설계.">
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="profile-publications-title">
+      <h2 id="profile-publications-title">논문</h2>
+      <div class="profile-section-content">
+        <p>2022년 이후 연구실 논문 · <a class="more-link" href="publications.html">전체 논문 보기 →</a></p>
+        <div id="profile-publications"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="profile-awards-title">
+      <h2 id="profile-awards-title">수상</h2>
+      <div class="profile-section-content">
+        <p>연구실 수상 전체 · <a class="more-link" href="awards.html">수상 페이지 보기 →</a></p>
+        <div id="profile-awards"></div>
       </div>
     </section>
 
@@ -90,5 +123,36 @@
     <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
   </div>
 </footer>
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { PUBS, AWARDS, esc, fmtDate, personLink } = window.LAB;
+
+  function renderByYear(id, records, yearOf, unit, renderRow) {
+    const years = [...new Set(records.map(yearOf))].sort((a, b) => Number(b) - Number(a));
+    document.getElementById(id).innerHTML = years.map(year => {
+      const group = records.filter(record => yearOf(record) === year);
+      return `<section class="yr-grp"><h3>${year} <span class="c">${group.length}${unit}</span></h3><ul class="list">${group.map(renderRow).join('')}</ul></section>`;
+    }).join('');
+  }
+
+  const papers = PUBS.filter(p => Number(p.y) >= 2022);
+  renderByYear('profile-publications', papers, p => p.y, '편', p => {
+    const details = [p.vol && `${p.vol}${p.no ? `(${p.no})` : ''}`, p.art, p.pp].filter(Boolean).join(', ');
+    const date = p.m ? `${p.y}. ${p.m}.` : p.y;
+    return `<li class="pub">
+      <a class="pt" href="publication.html?id=${encodeURIComponent(p.id)}">${esc(p.t)}</a>
+      ${p.tr ? `<span class="tr">${esc(p.tr)}</span>` : ''}
+      <span class="meta">${esc(p.au)} · <i>${esc(p.j)}</i>${details ? ', ' + esc(details) : ''} · ${date}</span>
+    </li>`;
+  });
+
+  renderByYear('profile-awards', AWARDS, a => a.date.slice(0, 4), '건', a => `<li class="arow award-row">
+    <time datetime="${esc(a.date)}">${fmtDate(a.date)}</time>
+    <div><a class="go-row" href="award.html?id=${encodeURIComponent(a.id)}"><span class="aw">${esc(a.w)}</span><span class="t">${esc(a.talk.t)}</span></a>
+    <span class="meta">${a.talk.a.map(name => personLink(name)).join(', ')} · ${esc(a.event.name)}</span></div>
+  </li>`);
+})();
+</script>
 </body>
 </html>

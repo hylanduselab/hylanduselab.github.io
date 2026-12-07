@@ -181,6 +181,11 @@ nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 .sec:first-child { padding-top: 44px; }
 .sec h2 { margin: 3px 0 0; display: block; }
 .sec p { margin: 0; font-size: 16px; line-height: 1.8; max-width: 42em; }
+.profile-section-content { min-width: 0; }
+.profile-research-figure { margin: 24px 0 0; }
+.profile-research-figure img { display: block; width: 100%; height: auto; }
+.profile-section-content .yr-grp h3 { margin: 22px 0 0; font-size: 17px; }
+.profile-section-content .yr-grp h3 .c { margin-left: 6px; color: var(--muted); font-size: 13px; font-weight: 400; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 13px; font-size: 14.5px; }
 .cv { list-style: none; margin: 0; padding: 0; }
