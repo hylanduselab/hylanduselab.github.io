@@ -41,19 +41,16 @@
   <section class="wrap photo-archive" aria-labelledby="photo-2026">
     <h2 id="photo-2026">2026년</h2>
     <div class="photo-grid">
-      <details class="photo-album">
-        <summary>
-          <img src="assets/gallery/icapps-2026-group.jpg" width="800" height="600" alt="ICAPPS 학술대회 단체 사진">
-          <span class="photo-album-name">ICAPPS 2026</span>
-          <span class="photo-album-meta">2026. 8. 19. · 사진 3장</span>
-        </summary>
-        <div class="album-photos">
-          <a href="assets/gallery/icapps-2026-group.jpg"><img src="assets/gallery/icapps-2026-group.jpg" alt="ICAPPS 학술대회 단체 사진"></a>
-          <a href="assets/gallery/icapps-2026-talk-hong.jpg"><img src="assets/gallery/icapps-2026-talk-hong.jpg" alt="ICAPPS 홍성경 학생 발표 사진"></a>
-          <a href="assets/gallery/icapps-2026-talk-kang.jpg"><img src="assets/gallery/icapps-2026-talk-kang.jpg" alt="ICAPPS 강민지 학생 발표 사진"></a>
-        </div>
-        <a class="more-link" href="news-item.html?post=n-2026-08-19">행사 소식 →</a>
-      </details>
+      <article class="photo-album" id="icapps-photo">
+        <img class="icapps-cover" src="assets/gallery/icapps-2026-group.jpg" width="1050" height="1400" alt="ICAPPS 학술대회 단체사진">
+        <h3 class="photo-album-name">ICAPPS 2026</h3>
+        <p class="photo-album-meta" id="icapps-date"></p>
+        <details>
+          <summary id="icapps-caption">사진 보기</summary>
+          <div class="album-photos" id="icapps-album"></div>
+        </details>
+        <a class="more-link" href="news-item.html?id=apsa-2026">행사 소식 →</a>
+      </article>
       <details class="photo-album">
         <summary>
           <img src="assets/gallery/udi-2026-spring.jpg" width="1000" height="750" alt="한국도시설계학회 춘계학술대회 참가자 단체 사진">
@@ -76,5 +73,18 @@
     <span>서울 성동구 왕십리로 222 한양대학교 신소재공학관 626호 · 02-2220-4418 · hylanduselab@gmail.com</span>
   </div>
 </footer>
+<script src="assets/lab-data.js"></script>
+<script>
+(() => {
+  const { EVENTS, fmtDate, esc } = window.LAB;
+  const event = EVENTS.find(entry => entry.id === 'apsa-2026');
+  document.getElementById('icapps-date').textContent = fmtDate(event.from, event.to);
+  document.getElementById('icapps-caption').textContent = '사진 보기 · ' + event.gallery.length + '장';
+  document.getElementById('icapps-album').innerHTML = event.gallery.map(([file, alt]) => {
+    const url = 'assets/gallery/' + encodeURIComponent(file);
+    return '<a href="' + url + '"><img loading="lazy" src="' + url + '" alt="' + esc(alt) + '"></a>';
+  }).join('');
+})();
+</script>
 </body>
 </html>
