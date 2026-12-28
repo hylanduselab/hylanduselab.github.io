@@ -7,6 +7,7 @@
   const people = names => (names || []).map(n => personLink(esc(n))).join(' · ');
   const gallery = photos => `<div class="album-photos">${photos.map(([file, alt]) => `<a href="${L.photoURL(file)}" target="_blank" rel="noopener"><img loading="lazy" src="${L.photoURL(file)}" alt="${esc(alt)}"></a>`).join('')}</div>`;
   const figure = f => `<figure class="article-figure"><a href="${L.photoURL(f.file)}" target="_blank" rel="noopener"><img loading="lazy" src="${L.photoURL(f.file)}" alt="${esc(f.caption)}"></a><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  const conferenceOverview = html => html.replace(/\s*\(<a\b[^>]*>행사 기록<\/a>\)/g, '').replace(/<a\b[^>]*>행사 기록<\/a>/g, '');
   const notFound = () => {
     document.title = 'News Not Found — LAND USE LAB';
     document.getElementById('main').innerHTML = '<section class="wrap news-post"><p class="crumb"><a href="news.html">News</a></p><h1>게시물을 찾을 수 없습니다</h1><p>주소를 확인하거나 News 목록에서 소식을 선택해 주세요.</p><a class="more-link" href="news.html">전체 소식 →</a></section>';
@@ -16,23 +17,30 @@
     if (redirect) { location.replace(redirect); return; }
     if (!post && !event) { notFound(); return; }
     const title = post?.title || event.title;
+    const isConference = event?.tags?.includes('학회');
     let body = '';
-    if (post) body += sec('개요', `<div class="rich"><p>${post.html}</p>${(post.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}${post.participation ? `<p>${esc(post.participation)}</p>` : ''}</div>`);
+    if (isConference) {
+      const overview = post ? conferenceOverview(post.html) : `${esc(event.name)}에서 연구 ${event.talks.length}편이 발표됐습니다.`;
+      const paragraphs = [...(post?.paragraphs || []), ...(post?.participation ? [post.participation] : [])];
+      const overviewText = [overview, ...paragraphs].join(' ');
+      const theme = event.theme && !overviewText.includes(event.theme) ? `<p><strong>주제</strong> ${esc(event.theme)}</p>` : '';
+      const presenters = event.presenters?.length && !event.presenters.every(name => overviewText.includes(name)) ? `<p class="event-presenters"><strong>발표자</strong> ${people(event.presenters)}</p>` : '';
+      body += sec('개요', `<div class="rich"><p>${overview}</p>${[...new Set(paragraphs)].map(p => `<p>${esc(p)}</p>`).join('')}${theme}${presenters}</div>`);
+    } else if (post) body += sec('개요', `<div class="rich"><p>${post.html}</p>${(post.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}${post.participation ? `<p>${esc(post.participation)}</p>` : ''}</div>`);
     else body += sec('개요', `<p>${esc(event.name)}에 연구실 구성원이 참가했습니다.</p>`);
-    if (event?.theme) body += sec('행사 주제', `<p>${esc(event.theme)}</p>${event.presenters?.length ? `<p class="event-presenters"><strong>발표자</strong> ${people(event.presenters)}</p>` : ''}`);
-    if (event?.id === 'kpa-2026-fall') {
-      if (event.talks.length) body += sec('발표', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
-      const awards = L.AWARDS.filter(award => award.event.id === event.id);
-      if (awards.length) body += sec('수상', `<ul class="recs">${awards.map(award => `<li><strong>${personLink(award.talk.a[0])}</strong> <a class="award" href="award.html?id=${encodeURIComponent(award.id)}">${esc(award.w)}</a><span class="meta">${esc(award.talk.t)}</span></li>`).join('')}</ul>`);
-    } else if (event?.talks?.length) body += sec('발표 연구 및 수상', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}${t.w ? ` <a class="award" href="award.html?id=${encodeURIComponent(t.award.id)}">${esc(t.w)}</a>` : ''}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
+    if (!isConference && event?.theme) body += sec('행사 주제', `<p>${esc(event.theme)}</p>${event.presenters?.length ? `<p class="event-presenters"><strong>발표자</strong> ${people(event.presenters)}</p>` : ''}`);
+    if (event?.talks?.length) body += sec(isConference ? '발표 및 수상' : '발표 연구 및 수상', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}${t.w ? ` <a class="award" href="award.html?id=${encodeURIComponent(t.award.id)}">${esc(t.w)}</a>` : ''}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
     if (event?.people?.length) body += sec('참가자', `<div class="people-list">${event.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
     if (post?.figures?.length) body += sec('연구 결과', post.figures.map(figure).join(''));
     if (post?.firstPage) body += sec('논문 첫 페이지', `<details class="first-page"><summary>첫 페이지 보기</summary>${figure(post.firstPage)}</details>`);
-    if (post?.history) body += sec('학회 소개', `${post.historyTitle ? `<h3>${esc(post.historyTitle)}</h3>` : ''}<p>${esc(post.history)}</p>`);
-    const sources = [...(post?.sources || []), ...(post?.source ? [{ label: '공식 행사 안내', href: post.source }] : [])];
+    const history = post?.history ?? (isConference ? event.association?.history : null);
+    const historyTitle = post?.historyTitle || (isConference ? event.association?.name : '');
+    if (history) body += sec('학회 소개', `${historyTitle ? `<h3>${esc(historyTitle)}</h3>` : ''}<p>${esc(history)}</p>`);
+    const sourceRecords = [...(post?.sources || []), ...(post?.source ? [{ label: '공식 행사 안내', href: post.source }] : []), ...(isConference && event.association?.source ? [event.association.source] : [])];
+    const sources = isConference ? sourceRecords.filter((source, index) => sourceRecords.findIndex(other => other.href === source.href) === index) : sourceRecords;
     if (sources.length) body += sec('관련 자료', `<ul class="source-links">${sources.map(s => `<li><a class="ul" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join('')}</ul>`);
     if (event?.gallery?.length) body += sec('사진', gallery(event.gallery) + `<p class="src-note"><a class="ul" href="photo.html#${encodeURIComponent(event.id)}">Photo에서 앨범 보기 →</a></p>`);
-    else if (event && Array.isArray(event.gallery)) body += sec('사진', '<p class="none">등록된 행사 사진이 없습니다.</p>');
+    else if (!isConference && event && Array.isArray(event.gallery)) body += sec('사진', '<p class="none">등록된 행사 사진이 없습니다.</p>');
     if (post?.attachments?.length) body += sec('첨부 파일', post.attachments.map(a => `<p><a class="ul" href="${esc(a.href)}">${esc(a.label)}</a></p>`).join(''));
     if (post?.href && !event) body += `<p class="article-related"><a class="more-link" href="${esc(post.href)}">논문 서지정보 보기 →</a></p>`;
     const index = NEWS.indexOf(post), prev = index >= 0 ? NEWS[index + 1] : null, next = index >= 0 ? NEWS[index - 1] : null;

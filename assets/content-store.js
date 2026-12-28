@@ -48,7 +48,6 @@
     summary: '한국도시설계학회 추계학술대회에서 오은총·지혜원 학생이 참여한 부산시 역세권 보행 공간 연구가 우수논문상을 받았습니다.',
     html: '2026년 10월 16일부터 17일까지 수원컨벤션센터 컨벤션홀 3에서 ‘혁신생태계와 도시’를 주제로 열린 한국도시설계학회 추계학술대회에 참가했습니다. 이번 대회에서는 약 80편의 연구가 발표됐으며 약 150명이 참석했습니다.',
     participation: '오은총·지혜원·이유리·최준영·엄선용이 함께 연구한 「부산시 역세권 보행 공간의 다차원적 구조 특성과 유형별 진단」이 우수논문상을 받았습니다. 역세권 보행 공간의 구조적 특성을 여러 차원에서 살피고 유형별로 진단한 연구입니다.',
-    history: '한국도시설계학회는 2000년 3월 창립되어 도시설계 분야의 학술 연구와 실무 교류를 이어 온 학회입니다. 학술대회와 학술지 발간 등을 통해 도시 공간의 계획과 설계에 관한 논의를 나누고 있습니다.',
     sources: [{ label: '한국도시설계학회 공식 행사 안내', href: 'https://www.udik.or.kr/board/?_0000_method=view&ncode=a0002&num=1382' }, { label: '한국도시설계학회 연혁', href: 'https://udik.or.kr/pages_introduce/history.vm' }],
   });
   const kpa = byId('n-2026-kpa-fall');
@@ -98,8 +97,22 @@
     firstPage: { file: 'ag-2026-first-page.png', caption: '논문 첫 페이지. 출처: Kang & Eom (2026), Applied Geography, 191, 104004. DOI: 10.1016/j.apgeog.2026.104004.' },
     sources: [{ label: '논문 원문 · DOI: 10.1016/j.apgeog.2026.104004', href: 'https://doi.org/10.1016/j.apgeog.2026.104004' }],
   });
-  kst.history = '대한교통학회는 1982년 11월 창립되었으며 약 5,000명의 개인회원과 150여 개 단체회원이 활동하고 있습니다.';
   kst.sources.push({ label: '대한교통학회 소개', href: 'https://kst.or.kr/bbs/page.php?hid=greeting' });
+  const associations = {
+    kpa: { name: '대한국토·도시계획학회', history: kpa.history, source: { label: '대한국토·도시계획학회 소개', href: 'https://www.kpa1959.or.kr/?menuno=263' } },
+    udi: { name: '한국도시설계학회', history: '한국도시설계학회는 사람과 장소 중심의 도시공간 조성과 관리를 위해 도시, 건축, 조경, 행정, 부동산, 경제 등 다양한 전문 분야 간 교류와 통합적 연구를 수행함으로써 도시공간과 관련된 종합적이고 창의적인 해결책을 제시하고 있는 국내 도시설계 분야의 최고 전문학술연구 단체입니다.', source: { label: '한국도시설계학회 소개', href: 'https://udik.or.kr/pages_introduce/history.vm' } },
+    apsa: { name: 'ICAPPS', history: 'ICAPPS는 대한국토·도시계획학회, 일본도시계획학회, 대만도시계획학회, 베트남도시계획개발협회, 인도네시아도시계획협회가 매년 개최하는 도시계획 국제학술대회로써, 아시아·태평양 국가 간의 도시 및 지역 계획에 관한 학술 연구 성과를 공유하고, 차세대 도시계획가(Young Planners) 육성 및 국제 교류 협력을 증진하는 것을 목표로 한다.', source: { label: 'ICAPPS 2026 공식 홈페이지', href: 'https://icapps2026jakarta.id/' } },
+    urs: { name: '한국도시재생학회', history: '한국도시재생학회는 2014년 창립 이후, 도시재생 분야의 학문적 지평을 넓히고 정책에 기여하는 핵심적인 역할을 수행하며, 연구자·실무자·정책 담당자가 함께 모여 도시재생 정책과 현장 사례를 공유하고 학술지 『도시재생』을 발행하는 학회이다.', source: { label: '한국도시재생학회 공식 홈페이지', href: 'https://www.kura2015.or.kr/' } },
+    kst: { name: '대한교통학회', history: '대한교통학회는 1982년 창립된 국내 대표 교통 학술단체로, 도로·철도·해운·항공·유통 등 교통 전반의 학문·기술·정책 발전을 이끌고 있다.', source: { label: '대한교통학회 소개', href: 'https://kst.or.kr/bbs/page.php?hid=greeting' } },
+    ure: { name: '한국도시부동산학회', history: '한국도시부동산학회는 도시계획과 부동산 개발·정책을 연구하고 학계와 실무 전문가의 교류를 지원하는 학술단체이다.', source: { label: '한국도시부동산학회 소개', href: 'https://www.kura.kr/sub/intro/intro_03.asp' } },
+  };
+  for (const event of EVENTS.filter(event => event.tags.includes('학회'))) {
+    const association = associations[event.id.split('-')[0]];
+    if (!association) continue;
+    event.association = association;
+    const post = NEWS.find(post => post.event === event.id);
+    if (post) { post.historyTitle = association.name; post.history = association.history; }
+  }
   // A single event article replaces each date-only award teaser; historical URLs remain supported.
   const aliases = {
     'n-2026-09-18': { event: 'kst-2026-fall' },
