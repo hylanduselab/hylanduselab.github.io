@@ -412,7 +412,7 @@ nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 
 /* about hero (v0.3: A lineage / B city / C land-use) */
 .about-hero .lead { margin-bottom: 14px; }
-.about-hero .links { margin-top: 26px; }
+.about-hero .links { margin-top: 40px; }
 .about-hero h1 { margin-bottom: 10px; }
 /* A — lineage */
 .tl svg .tl-p { fill: none; stroke: #C7E4FF; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }

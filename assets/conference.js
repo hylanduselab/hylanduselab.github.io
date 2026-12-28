@@ -10,7 +10,8 @@
     return `<section class="yr-grp">
       <h2><span>${year}</span><span class="c">${events.length}건</span></h2>
       <ul class="list">${events.map(event => {
-        const meta = [fmtDate(event.from,event.to), event.place, event.talks.length ? `발표 ${event.talks.length}편` : ''].filter(Boolean);
+        const awardCount = AWARDS.filter(award => award.event.id === event.id).length;
+        const meta = [fmtDate(event.from,event.to), event.place, `발표 ${event.talks.length}편`, awardCount ? `수상 ${awardCount}개` : ''].filter(Boolean);
         return `<li class="conference-row">
           <a href="news-item.html?id=${encodeURIComponent(event.id)}"><strong>${esc(event.name)}</strong></a>
           <p>${meta.map(esc).join(' · ')}</p>

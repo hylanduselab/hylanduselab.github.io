@@ -20,12 +20,15 @@
     if (post) body += sec('개요', `<div class="rich"><p>${post.html}</p>${(post.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}${post.participation ? `<p>${esc(post.participation)}</p>` : ''}</div>`);
     else body += sec('개요', `<p>${esc(event.name)}에 연구실 구성원이 참가했습니다.</p>`);
     if (event?.theme) body += sec('행사 주제', `<p>${esc(event.theme)}</p>${event.presenters?.length ? `<p class="event-presenters"><strong>발표자</strong> ${people(event.presenters)}</p>` : ''}`);
-    if (post?.prizes?.length) body += sec('수상 연구', `<ul class="recs">${post.prizes.map(([name, title]) => `<li><strong>${esc(name)}</strong> <span class="award">우수논문상</span><span class="meta">${esc(title)}</span></li>`).join('')}</ul>`);
-    if (event?.talks?.length) body += sec('발표 연구 및 수상', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}${t.w ? ` <a class="award" href="award.html?id=${encodeURIComponent(t.award.id)}">${esc(t.w)}</a>` : ''}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
+    if (event?.id === 'kpa-2026-fall') {
+      if (event.talks.length) body += sec('발표', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
+      const awards = L.AWARDS.filter(award => award.event.id === event.id);
+      if (awards.length) body += sec('수상', `<ul class="recs">${awards.map(award => `<li><strong>${personLink(award.talk.a[0])}</strong> <a class="award" href="award.html?id=${encodeURIComponent(award.id)}">${esc(award.w)}</a><span class="meta">${esc(award.talk.t)}</span></li>`).join('')}</ul>`);
+    } else if (event?.talks?.length) body += sec('발표 연구 및 수상', `<ul class="recs">${event.talks.map(t => `<li>${esc(t.t)}${t.w ? ` <a class="award" href="award.html?id=${encodeURIComponent(t.award.id)}">${esc(t.w)}</a>` : ''}<span class="meta">${people(t.a)}</span></li>`).join('')}</ul>`);
     if (event?.people?.length) body += sec('참가자', `<div class="people-list">${event.people.map(n => `<span>${personLink(n)}</span>`).join('')}</div>`);
     if (post?.figures?.length) body += sec('연구 결과', post.figures.map(figure).join(''));
     if (post?.firstPage) body += sec('논문 첫 페이지', `<details class="first-page"><summary>첫 페이지 보기</summary>${figure(post.firstPage)}</details>`);
-    if (post?.history) body += sec('학회 소개', `<p>${esc(post.history)}</p>`);
+    if (post?.history) body += sec('학회 소개', `${post.historyTitle ? `<h3>${esc(post.historyTitle)}</h3>` : ''}<p>${esc(post.history)}</p>`);
     const sources = [...(post?.sources || []), ...(post?.source ? [{ label: '공식 행사 안내', href: post.source }] : [])];
     if (sources.length) body += sec('관련 자료', `<ul class="source-links">${sources.map(s => `<li><a class="ul" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join('')}</ul>`);
     if (event?.gallery?.length) body += sec('사진', gallery(event.gallery) + `<p class="src-note"><a class="ul" href="photo.html#${encodeURIComponent(event.id)}">Photo에서 앨범 보기 →</a></p>`);
@@ -57,7 +60,7 @@
     </tbody></table></section>`).join('');
   function render(target = '') {
     const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const records = NEWS.map((post,i) => ({post, number:NEWS.length-i, year:Number(post.date.slice(0,4)), search:text([newsTitle(post),post.summary || '',post.html,post.participation || '',...(post.prizes || []).flat()].join(' '))}));
+    const records = NEWS.map((post,i) => ({post, number:NEWS.length-i, year:Number(post.date.slice(0,4)), search:text([newsTitle(post),post.summary || '',post.html,post.participation || '',...(post.event === 'kpa-2026-fall' ? L.EVENTS.find(event => event.id === post.event).talks.flatMap(talk => [talk.t, ...talk.a]) : [])].join(' '))}));
     const rows = records.filter(r => (!category.value || r.post.tags.includes(category.value)) && words.every(w => r.search.includes(w)));
     const recent = rows.filter(r => r.year >= firstVisibleYear), archive = rows.filter(r => r.year < firstVisibleYear);
     count.textContent = `총 ${rows.length}건`;
