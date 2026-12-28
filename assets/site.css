@@ -411,7 +411,7 @@ nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 .fac-name .since { display: inline-block; vertical-align: 4px; margin-left: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0; color: #0E4A84; background: #E5F0FC; border-radius: 3px; padding: 0 7px; line-height: 1.75; }
 
 /* about hero (v0.3: A lineage / B city / C land-use) */
-.about-hero .lead { margin-bottom: 14px; }
+.about-hero .lead { margin-bottom: 14px; color: #fff; }
 .about-hero .links { margin-top: 40px; }
 .about-hero h1 { margin-bottom: 10px; }
 /* A — lineage */
