@@ -4,6 +4,7 @@
   const L = window.LAB;
   const { NEWS, EVENTS } = L;
   const titles = {
+    'hksts-2026': 'The 30th HKSTS International Conference, December 14–15, 2026',
     'kpa-2026-fall': '2026 Fall Joint Conference of KPA, October 30–31, 2026',
     'udi-2026-fall': '2026 Fall Conference of UDIK, October 16–17, 2026',
     'kst-2026-fall': '2026 Fall Conference of KST, September 17–19, 2026',
@@ -22,6 +23,7 @@
   for (const e of EVENTS) { e.title = titles[e.id] || e.title; e.tags = [...new Set(e.tags)]; }
   const byId = id => NEWS.find(n => n.id === id);
   const eventPosts = {
+    'n-2026-hksts': 'hksts-2026',
     'n-2026-kpa-fall': 'kpa-2026-fall', 'n-2026-10-17': 'udi-2026-fall',
     'n-2026-09-18': 'kst-2026-fall', 'n-2026-08-19': 'apsa-2026',
     'n-2026-04-24': 'kpa-2026-spring', 'n-2026-04-18': 'udi-2026-spring',
@@ -99,6 +101,7 @@
   });
   kst.sources.push({ label: '대한교통학회 소개', href: 'https://kst.or.kr/bbs/page.php?hid=greeting' });
   const associations = {
+    hksts: { name: '홍콩교통학회 (HKSTS)', history: '홍콩교통학회(HKSTS)는 교통 분야 연구자와 실무자의 교류를 위해 1996년에 설립된 학술단체입니다. 매년 12월 열리는 국제학술대회에서는 대중교통, 접근성, 도시 이동성 등을 주제로 연구 성과와 현장 경험을 나눕니다.', source: { label: 'HKSTS 공식 국제학술대회 안내', href: 'https://www.hksts.org/en/conference/1/' } },
     kpa: { name: '대한국토·도시계획학회', history: kpa.history, source: { label: '대한국토·도시계획학회 소개', href: 'https://www.kpa1959.or.kr/?menuno=263' } },
     udi: { name: '한국도시설계학회', history: '한국도시설계학회는 사람과 장소 중심의 도시공간 조성과 관리를 위해 도시, 건축, 조경, 행정, 부동산, 경제 등 다양한 전문 분야 간 교류와 통합적 연구를 수행함으로써 도시공간과 관련된 종합적이고 창의적인 해결책을 제시하고 있는 국내 도시설계 분야의 최고 전문학술연구 단체입니다.', source: { label: '한국도시설계학회 소개', href: 'https://udik.or.kr/pages_introduce/history.vm' } },
     apsa: { name: 'ICAPPS', history: 'ICAPPS는 대한국토·도시계획학회, 일본도시계획학회, 대만도시계획학회, 베트남도시계획개발협회, 인도네시아도시계획협회가 매년 개최하는 도시계획 국제학술대회로써, 아시아·태평양 국가 간의 도시 및 지역 계획에 관한 학술 연구 성과를 공유하고, 차세대 도시계획가(Young Planners) 육성 및 국제 교류 협력을 증진하는 것을 목표로 한다.', source: { label: 'ICAPPS 2026 공식 홈페이지', href: 'https://icapps2026jakarta.id/' } },

@@ -37,6 +37,7 @@ window.LAB = (() => {
   const UDI_F26 = ['2026 한국도시설계학회 추계학술대회', '2026.10.17'];
   const URS_S26 = ['2026 한국도시재생학회 춘계학술대회', '2026.05.08'];
   const APSA26 = ['International Conference Asian-Pacific Planning Societies 2026', '2026.08.19'];
+  const HKSTS26 = ['2026 제30회 홍콩교통학회 국제학술대회 (HKSTS 2026)', '2026.12.15'];
   // ---------- publications ----------
   // Source: CV_EOM_EN_261012 (latest; everything in it is listed, its categories and bibliographic data win)
   // + older items that are only on the existing site (01_professor.md; kept, CV does not replace past records).
@@ -207,6 +208,7 @@ window.LAB = (() => {
   }
   const PAPERS = PUBS;
   const TALKS = [
+    { t: 'Intercity accessibility anisotropy: A directional framework for diagnosing uneven accessibility', a: ['강민지'], v: HKSTS26 },
     { t: '학령인구 감소에 따른 초등학교 재배치 시나리오와 통학 접근성 변화 분석', a: ['홍성경', '엄선용'], v: KPA_F26, w: '우수논문상' },
     { t: '서울시 역세권의 도로 링크 단위 보도 공급 및 보도망 도달성 분석', a: ['오은총', '엄선용'], v: KPA_F26 },
     { t: '서울시 용도지역 세분체계와 실현 토지이용특성의 대응관계 분석', a: ['육준수', '엄선용'], v: KPA_F26 },
@@ -246,6 +248,9 @@ window.LAB = (() => {
 
   // events: each one becomes a News report page. Conference talks are matched by event name.
   const EVENTS = [
+    { id: 'hksts-2026', tags: ['학회'], name: '2026 제30회 홍콩교통학회 국제학술대회 (HKSTS 2026)',
+      title: 'The 30th HKSTS International Conference, December 14–15, 2026', from: '2026-12-14', to: '2026-12-15', place: '홍콩',
+      theme: '다중수단 교통의 새로운 시대', presenters: ['강민지'], people: ['강민지'] },
     { id: 'kpa-2026-fall', tags: ['학회'], name: '2026 대한국토·도시계획학회 추계학술대회',
       title: '2026 Fall Joint Conference of KPA, October 30–31, 2026', from: '2026-10-30', to: '2026-10-31', place: '부산대학교 부산캠퍼스',
       people: ['엄선용', '김승훈', '홍성경', '지혜원', '박사랑', '육준수', '윤종혁'] },
@@ -364,6 +369,12 @@ window.LAB = (() => {
   const P = (id, txt) => L(`publication.html?id=${id}`, txt);                      // paper page
   const S = n => personLink(n);                                                     // student / faculty page
   const NEWS = [
+    { id: 'n-2026-hksts', event: 'hksts-2026', date: '2026-12-15', tags: ['학회'], href: 'news-item.html?id=hksts-2026',
+      title: 'The 30th HKSTS International Conference, December 14–15, 2026',
+      summary: '강민지 학생이 HKSTS 2026에서 도시 간 접근성의 방향별 차이를 진단하는 방법을 발표했습니다.',
+      html: `한양대학교 도시대학원 석사과정 ${S('강민지')} 학생(토지이용연구실, ${S('엄선용')} 교수 지도)이 2026년 12월 14일부터 15일까지 홍콩에서 열린 제30회 홍콩교통학회 국제학술대회(HKSTS 2026)에서 「Intercity accessibility anisotropy: A directional framework for diagnosing uneven accessibility」를 발표했습니다.`,
+      paragraphs: ['이번 대회는 홍콩교통학회 설립 30주년을 맞아 홍콩이공대학교와 공동으로 개최됐습니다.', '발표에서는 도시 간 접근성을 방향별로 비교해 접근성의 불균등을 진단하는 방법을 소개했습니다.'],
+      sources: [{ label: 'HKSTS 2026 공식 행사 안내', href: 'https://www.hksts.org/en/conference/1/' }] },
     { id: 'n-2026-kpa-fall', event: 'kpa-2026-fall', date: '2026-10-31', tags: ['학회', '수상'], href: 'news-item.html?id=kpa-2026-fall',
       title: '2026 Fall Joint Conference of KPA, October 30–31, 2026',
       summary: '엄선용 교수가 공동저자로 참여한 연구 8편이 대한국토·도시계획학회 추계학술대회에서 발표됐으며, 홍성경·박사랑 학생이 우수논문상을 수상했습니다.',
