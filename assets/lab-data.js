@@ -277,6 +277,10 @@ window.LAB = (() => {
     { id: 'ure-2025-spring', tags: ['학회'], name: '2025 한국도시부동산학회 춘계학술대회', from: '2025-05-24', place: '서울대학교' },
   ];
   const PHOTO_ALBUMS = {
+    "hksts-2026": { photos: [
+      ["hksts-2026-group.png","HKSTS 2026 단체사진"],
+      ["hksts-2026-presentation.png","HKSTS 2026 강민지 학생 발표 현장"],
+    ] },
     "kpa-2026-fall": { photos: [
       ["kpa-2026-fall-group.jpg","2026 국토학회 추계학술대회 단체사진"],
     ] },
@@ -371,8 +375,8 @@ window.LAB = (() => {
     { id: 'n-2026-hksts', event: 'hksts-2026', date: '2026-12-15', tags: ['학회'], href: 'news-item.html?id=hksts-2026',
       title: 'The 30th HKSTS International Conference, December 14–15, 2026',
       summary: '강민지 학생이 HKSTS 2026에서 도시 간 접근성의 방향별 차이를 진단하는 방법을 발표했습니다.',
-      html: `한양대학교 도시대학원 석사과정 ${S('강민지')} 학생(토지이용연구실, ${S('엄선용')} 교수 지도)이 2026년 12월 14일부터 15일까지 홍콩에서 열린 제30회 홍콩교통학회 국제학술대회(HKSTS 2026)에서 「Intercity accessibility anisotropy: A directional framework for diagnosing uneven accessibility」를 발표했습니다.`,
-      paragraphs: ['이번 대회는 홍콩교통학회 설립 30주년을 맞아 홍콩이공대학교와 공동으로 개최됐습니다.', '발표에서는 도시 간 접근성을 방향별로 비교해 접근성의 불균등을 진단하는 방법을 소개했습니다.'],
+      html: '2026년 12월 14일부터 15일까지 홍콩에서 제30회 홍콩교통학회 국제학술대회(HKSTS 2026)가 열렸습니다. 홍콩교통학회와 홍콩이공대학교는 학회 설립 30주년을 맞아 ‘다중수단 교통의 새로운 시대’를 주제로 이번 대회를 공동 개최했습니다.',
+      participation: '토지이용연구실 소속 한양대학교 도시대학원 석사과정 강민지 학생은 엄선용 교수의 지도로 수행한 연구를 발표했습니다. 도시 간 접근성을 방향별로 비교해 접근성의 불균등을 진단하는 방법을 소개했습니다.',
       sources: [{ label: 'HKSTS 2026 공식 행사 안내', href: 'https://www.hksts.org/en/conference/1/' }] },
     { id: 'n-2026-kpa-fall', event: 'kpa-2026-fall', date: '2026-10-31', tags: ['학회', '수상'], href: 'news-item.html?id=kpa-2026-fall',
       title: '2026 Fall Joint Conference of KPA, October 30–31, 2026',
